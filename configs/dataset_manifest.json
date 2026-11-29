@@ -1,0 +1,14 @@
+{
+  "repo_id": "RadeAI/Digikala_comments_products",
+  "revision": "89c3133b169c8d3793db8834f56f32fee33d9db0",
+  "files": {
+    "digikala-products.csv": {
+      "bytes": 258733765,
+      "sha256": "0f646e1b0ba5a07510a168d98ae397ae25a947b1423ccdaefc029170b7831acd"
+    },
+    "digikala-comments.csv": {
+      "bytes": 1278526959,
+      "sha256": "c7a8aa3020334fde8ec24944576a03fe5785e6fe12cd01042f5836632ddf8297"
+    }
+  }
+}
