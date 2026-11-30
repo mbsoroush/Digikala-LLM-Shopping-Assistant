@@ -40,7 +40,11 @@ def load_split(
     seed: int = 42,
 ) -> pd.DataFrame:
     keep = "AND c.keep" if keep_only else ""
-    order = f"ORDER BY hash(c.comment_id + {int(seed)}) LIMIT {int(limit)}" if limit else ""
+    order = (
+        f"ORDER BY hash(c.comment_id + {int(seed)}) LIMIT {int(limit)}"
+        if limit
+        else "ORDER BY c.comment_id"
+    )
     frame = con.execute(
         f"""
         SELECT {TEXT_SQL} AS text, c.label, c.unique_in_split
