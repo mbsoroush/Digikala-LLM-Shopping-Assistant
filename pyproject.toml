@@ -15,6 +15,9 @@ dependencies = [
     "pydantic-settings>=2.6",
     "typer>=0.12",
     "python-dotenv>=1.0",
+    "scikit-learn>=1.9.1",
+    "mlflow>=3.18.0",
+    "joblib>=1.6.0",
 ]
 
 [dependency-groups]

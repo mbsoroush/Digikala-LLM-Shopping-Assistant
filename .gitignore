@@ -235,3 +235,4 @@ AGENTS.md
 .claude/
 .cursor/
 scratch/
+mlflow.db
