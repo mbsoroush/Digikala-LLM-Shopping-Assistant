@@ -82,3 +82,8 @@ def test_review_qrels():
         _item("q2"),
     ]
     assert review_qrels(items) == {"q1": {1: 2, 2: 0}, "q2": {}}
+
+
+def test_unknown_fields_are_rejected():
+    with pytest.raises(ValidationError):
+        GoldenItem(id="x", task=Task.SEARCH, query="abc def", provenance=HUMAN, bogus=1)

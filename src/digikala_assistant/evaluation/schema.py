@@ -12,7 +12,7 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class Task(StrEnum):
@@ -23,6 +23,8 @@ class Task(StrEnum):
 
 
 class Provenance(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     source: Literal["human", "llm_paraphrase", "template"]
     generator: str | None = None
     verified_by: str | None = None
@@ -32,11 +34,15 @@ class Provenance(BaseModel):
 class ReviewJudgment(BaseModel):
     """Relevance of one review to one query: 0 none, 1 partial, 2 full."""
 
+    model_config = ConfigDict(extra="forbid")
+
     comment_id: int
     grade: int = Field(ge=0, le=2)
 
 
 class GoldenItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     id: str = Field(min_length=1)
     task: Task
     query: str = Field(min_length=3)
@@ -44,6 +50,7 @@ class GoldenItem(BaseModel):
     relevant_reviews: list[ReviewJudgment] = Field(default_factory=list)
     relevant_products: list[int] = Field(default_factory=list)
     structured_intent: dict[str, Any] | None = None
+    reference_answer: dict[str, Any] | None = None
     reference_notes: str | None = None
     provenance: Provenance
 
