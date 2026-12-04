@@ -1,4 +1,4 @@
-# Digikala-LLM-Shopping-Assistant
+# Digikala LLM Shopping Assistant
 
 ![CI](https://github.com/mbsoroush/Digikala-LLM-Shopping-Assistant/actions/workflows/ci.yml/badge.svg)
 
