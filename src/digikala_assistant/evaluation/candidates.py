@@ -1,8 +1,9 @@
 """Candidate golden items for search and analytics, generated from the cleaned data.
 
-Gold answers are computed exactly from the tables, so a system's answer can be
-checked without an LLM judge. Draft queries come from Persian templates and must be
-rewritten and verified by a human before an item enters the golden set.
+Search items are defined by explicit rules over the tables, so the gold set is computed
+exactly and needs no per-item human verification. A random audit sample measures how
+noisy the category labels make it. Analytics gold is computed the same way.
+Draft queries come from Persian templates and are placeholders for later paraphrasing.
 
 Scope: products in the RAG index sample that have a price and a category.
 """
@@ -25,8 +26,13 @@ from digikala_assistant.evaluation.schema import GoldenItem, Provenance, Task, s
 
 app = typer.Typer(add_completion=False)
 
-GENERATOR = "intent_sampler_v1"
+GENERATOR = "intent_sampler_v2"
 MIN_LABELED = 20
+CHEAP_MAX_PERCENTILE = 0.3
+RATE_LEVELS = (0.7, 0.85)
+MAX_PRICE_RATIO = 5.0
+SEARCH_MIN_GOLD = 5
+SEARCH_MAX_GOLD = 60
 LOW_MIN_LABELED = 30
 LOW_MAX_RATE = 0.6
 LOW_MIN_GOLD = 3
@@ -37,11 +43,10 @@ BRAND_TOP = 3
 SHARE_MIN_LABELED = 200
 MISC_BRANDS = {"متفرقه"}
 
-PRICE_PHRASE = {None: "", "cheap": "ارزان", "mid": "با قیمت متوسط"}
+PRICE_PHRASE = {None: "", "cheap": "ارزان"}
 RATE_PHRASE = {
-    None: "",
-    0.8: "که خریدارها ازش راضی باشن",
-    0.9: "که خریدارها خیلی ازش راضی باشن",
+    0.7: "که خریدارها ازش راضی باشن",
+    0.85: "که خریدارها خیلی ازش راضی باشن",
 }
 ANALYTICS_QUERIES = {
     "low_recommend_products": (
@@ -53,15 +58,17 @@ ANALYTICS_QUERIES = {
     ),
 }
 SEARCH_NOTES = (
-    "Gold: every product in the index scope that matches the intent. Price bands are "
-    "percentile ranks within the category (cheap <= 40th, mid 40th-70th); rate "
-    "constraints need >= 20 labeled reviews. Draft query from a template: rewrite it "
-    "in natural Persian and verify before use."
+    "Gold: every product in the index scope that satisfies the rule. Rule: category2; "
+    "optional 'cheap' = price at or below the 30th percentile within the category, used "
+    "only where the 90th/10th percentile price ratio is at most 5; at least 20 labeled "
+    "reviews and a recommend rate at or above the threshold. Known noise: category "
+    "labels can hold off-type products, which the audit sample measures. Draft query "
+    "from a template."
 )
 ANALYTICS_NOTES = (
     "Gold computed from the cleaned tables over products in the index scope. Recommend "
     "rate = recommended / all labeled reviews (recommended, not_recommended, no_idea). "
-    "Draft query from a template: rewrite it in natural Persian and verify before use."
+    "Draft query from a template."
 )
 
 
@@ -71,6 +78,7 @@ class ProductStats:
     vertical: str
     category2: str
     brand: str | None
+    price: int
     price_pct: float
     n_labeled: int
     n_rec: int
@@ -98,7 +106,7 @@ def load_stats(
             FROM read_parquet('{reviews}')
             GROUP BY 1
         )
-        SELECT p.product_id, p.vertical, p.category2, p.brand,
+        SELECT p.product_id, p.vertical, p.category2, p.brand, p.price_rial,
                percent_rank() OVER (
                    PARTITION BY p.vertical, p.category2 ORDER BY p.price_rial
                ) AS price_pct,
@@ -120,30 +128,37 @@ def group_stats(stats: Sequence[ProductStats]) -> Groups:
     return dict(groups)
 
 
+def price_ratio(members: Sequence[ProductStats]) -> float:
+    """90th over 10th percentile price: a cheap measure of how uniform prices are."""
+    prices = sorted(member.price for member in members)
+    if not prices:
+        return float("inf")
+    low = prices[int(0.1 * (len(prices) - 1))]
+    high = prices[int(0.9 * (len(prices) - 1))]
+    return high / low if low > 0 else float("inf")
+
+
 def in_price_band(price_pct: float, band: str | None) -> bool:
     if band is None:
         return True
     if band == "cheap":
-        return price_pct <= 0.4
-    if band == "mid":
-        return 0.4 < price_pct <= 0.7
+        return price_pct <= CHEAP_MAX_PERCENTILE
     raise ValueError(f"unknown price band: {band!r}")
 
 
 def search_matches(
     members: Sequence[ProductStats],
     band: str | None,
-    min_rate: float | None,
+    min_rate: float,
     min_labeled: int = MIN_LABELED,
 ) -> list[int]:
     matched = []
     for product in members:
         if not in_price_band(product.price_pct, band):
             continue
-        if min_rate is not None:
-            rate = product.rec_rate
-            if product.n_labeled < min_labeled or rate is None or rate < min_rate:
-                continue
+        rate = product.rec_rate
+        if product.n_labeled < min_labeled or rate is None or rate < min_rate:
+            continue
         matched.append(product.product_id)
     return sorted(matched)
 
@@ -188,7 +203,7 @@ def not_recommended_share(members: Sequence[ProductStats]) -> dict[str, Any] | N
     return {"value": round(not_recommended / labeled, 4), "labeled_reviews": labeled}
 
 
-def draft_search_query(category2: str, band: str | None, min_rate: float | None) -> str:
+def draft_search_query(category2: str, band: str | None, min_rate: float) -> str:
     parts = [category2, PRICE_PHRASE[band], RATE_PHRASE[min_rate]]
     return " ".join(part for part in parts if part)
 
@@ -230,18 +245,20 @@ def sample_search_items(
     per_vertical: int = 12,
     per_group: int = 2,
     min_group: int = 30,
-    min_gold: int = 3,
-    max_gold: int = 100,
+    min_gold: int = SEARCH_MIN_GOLD,
+    max_gold: int = SEARCH_MAX_GOLD,
+    max_price_ratio: float = MAX_PRICE_RATIO,
 ) -> list[GoldenItem]:
     rng = random.Random(seed)
     by_vertical: dict[str, list[tuple]] = defaultdict(list)
     for (vertical, category2), members in sorted(groups.items()):
         if len(members) < min_group:
             continue
-        for band in (None, "cheap", "mid"):
-            for min_rate in (None, 0.8, 0.9):
-                if band is None and min_rate is None:
-                    continue
+        bands: tuple[str | None, ...] = (None,)
+        if price_ratio(members) <= max_price_ratio:
+            bands = (None, "cheap")
+        for band in bands:
+            for min_rate in RATE_LEVELS:
                 gold = search_matches(members, band, min_rate)
                 if min_gold <= len(gold) <= max_gold:
                     by_vertical[vertical].append((category2, band, min_rate, gold))
@@ -253,8 +270,9 @@ def sample_search_items(
                 "vertical": vertical,
                 "category2": category2,
                 "price_band": band,
+                "cheap_max_percentile": CHEAP_MAX_PERCENTILE if band else None,
                 "min_recommend_rate": min_rate,
-                "min_labeled_reviews": MIN_LABELED if min_rate is not None else None,
+                "min_labeled_reviews": MIN_LABELED,
             }
             items.append(
                 GoldenItem(
@@ -343,6 +361,8 @@ def main(
     save_items(analytics, out_dir / "analytics.jsonl")
     by_vertical = Counter(item.structured_intent["vertical"] for item in search)
     typer.echo(f"search candidates: {len(search)} {dict(sorted(by_vertical.items()))}")
+    priced = sum(1 for item in search if item.structured_intent["price_band"])
+    typer.echo(f"search items with a price band: {priced}")
     sizes = sorted(len(item.relevant_products) for item in search)
     if sizes:
         median = sizes[len(sizes) // 2]
