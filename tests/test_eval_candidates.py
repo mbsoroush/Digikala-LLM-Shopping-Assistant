@@ -141,3 +141,32 @@ def test_sample_analytics_items(tmp_path):
         "top_brands",
         "not_recommended_share",
     }
+
+
+def test_priced_items_get_a_guaranteed_share():
+    from digikala_assistant.evaluation.candidates import ProductStats
+
+    groups = {}
+    for category in range(6):
+        members = []
+        for index in range(40):
+            members.append(
+                ProductStats(
+                    product_id=category * 100 + index,
+                    vertical="v",
+                    category2=f"c{category}",
+                    brand=None,
+                    price=1000 + index * 100,
+                    price_pct=index / 39,
+                    n_labeled=30,
+                    n_rec=30,
+                    n_not=0,
+                )
+            )
+        groups[("v", f"c{category}")] = members
+
+    items = sample_search_items(groups, seed=1, per_vertical=10, per_group=2, priced_share=0.8)
+
+    priced = [item for item in items if item.structured_intent["price_band"]]
+    assert len(items) == 10
+    assert len(priced) == 8

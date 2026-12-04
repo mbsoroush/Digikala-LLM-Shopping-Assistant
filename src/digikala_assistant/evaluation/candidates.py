@@ -31,6 +31,7 @@ MIN_LABELED = 20
 CHEAP_MAX_PERCENTILE = 0.3
 RATE_LEVELS = (0.7, 0.85)
 MAX_PRICE_RATIO = 5.0
+PRICED_SHARE = 0.4
 SEARCH_MIN_GOLD = 5
 SEARCH_MAX_GOLD = 60
 LOW_MIN_LABELED = 30
@@ -248,9 +249,11 @@ def sample_search_items(
     min_gold: int = SEARCH_MIN_GOLD,
     max_gold: int = SEARCH_MAX_GOLD,
     max_price_ratio: float = MAX_PRICE_RATIO,
+    priced_share: float = PRICED_SHARE,
 ) -> list[GoldenItem]:
     rng = random.Random(seed)
-    by_vertical: dict[str, list[tuple]] = defaultdict(list)
+    priced_pool: dict[str, list[tuple]] = defaultdict(list)
+    plain_pool: dict[str, list[tuple]] = defaultdict(list)
     for (vertical, category2), members in sorted(groups.items()):
         if len(members) < min_group:
             continue
@@ -261,11 +264,20 @@ def sample_search_items(
             for min_rate in RATE_LEVELS:
                 gold = search_matches(members, band, min_rate)
                 if min_gold <= len(gold) <= max_gold:
-                    by_vertical[vertical].append((category2, band, min_rate, gold))
+                    pool = priced_pool if band else plain_pool
+                    pool[vertical].append((category2, band, min_rate, gold))
     items: list[GoldenItem] = []
-    for vertical in sorted(by_vertical):
-        chosen = _pick(by_vertical[vertical], rng, per_vertical, lambda e: e[0], per_group)
-        for category2, band, min_rate, gold in chosen:
+    quota = round(per_vertical * priced_share)
+    for vertical in sorted(set(priced_pool) | set(plain_pool)):
+        priced = _pick(priced_pool.get(vertical, []), rng, quota, lambda e: e[0], per_group)
+        plain = _pick(
+            plain_pool.get(vertical, []),
+            rng,
+            per_vertical - len(priced),
+            lambda e: e[0],
+            per_group,
+        )
+        for category2, band, min_rate, gold in priced + plain:
             intent = {
                 "vertical": vertical,
                 "category2": category2,
