@@ -1,0 +1,24 @@
+{
+  "extractor": "rule",
+  "results": {
+    "paraphrase": {
+      "all_correct": 0.9024390243902439,
+      "category_hit@1": 0.9024390243902439,
+      "category_hit@3": 0.9512195121951219,
+      "cheap_acc": 1.0,
+      "n": 41.0,
+      "satisfaction_acc": 1.0,
+      "valid_rate": 1.0
+    },
+    "template": {
+      "all_correct": 1.0,
+      "category_hit@1": 1.0,
+      "category_hit@3": 1.0,
+      "cheap_acc": 1.0,
+      "n": 41.0,
+      "satisfaction_acc": 1.0,
+      "valid_rate": 1.0
+    }
+  },
+  "split": "dev"
+}
