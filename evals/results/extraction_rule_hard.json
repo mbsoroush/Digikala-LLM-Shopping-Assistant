@@ -1,0 +1,68 @@
+{
+  "extractor": "rule",
+  "results": {
+    "indirect_price": {
+      "all": 0.0,
+      "category": 0.8333333333333334,
+      "cheap": 0.0,
+      "n": 6.0,
+      "satisfaction": 1.0
+    },
+    "intensifier_trap": {
+      "all": 0.0,
+      "category": 1.0,
+      "cheap": 1.0,
+      "n": 3.0,
+      "satisfaction": 0.0
+    },
+    "negated_price": {
+      "all": 0.16666666666666666,
+      "category": 0.3333333333333333,
+      "cheap": 0.5,
+      "n": 6.0,
+      "satisfaction": 0.8333333333333334
+    },
+    "noisy_context": {
+      "all": 1.0,
+      "category": 1.0,
+      "cheap": 1.0,
+      "n": 3.0,
+      "satisfaction": 1.0
+    },
+    "out_of_scope": {
+      "all": 0.5,
+      "category": 0.5,
+      "cheap": 1.0,
+      "n": 4.0,
+      "satisfaction": 1.0
+    },
+    "overall": {
+      "all": 0.32558139534883723,
+      "category": 0.6511627906976745,
+      "cheap": 0.7674418604651163,
+      "n": 43.0,
+      "satisfaction": 0.7674418604651163
+    },
+    "question_form": {
+      "all": 0.25,
+      "category": 0.75,
+      "cheap": 0.75,
+      "n": 4.0,
+      "satisfaction": 0.75
+    },
+    "strong_no_marker": {
+      "all": 0.0,
+      "category": 0.6,
+      "cheap": 1.0,
+      "n": 5.0,
+      "satisfaction": 0.0
+    },
+    "synonym": {
+      "all": 0.6153846153846154,
+      "category": 0.6153846153846154,
+      "cheap": 1.0,
+      "n": 13.0,
+      "satisfaction": 1.0
+    }
+  }
+}
