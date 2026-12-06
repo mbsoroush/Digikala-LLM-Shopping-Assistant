@@ -8,6 +8,7 @@ statistics from the whole index, restricted to one product's chunks.
 
 from __future__ import annotations
 
+import math
 import re
 import textwrap
 from collections import defaultdict
@@ -24,7 +25,7 @@ from digikala_assistant.retrieval.text import tokenize
 app = typer.Typer(add_completion=False)
 
 MAX_CHARS = 700
-STOP_DF = 0.05
+STOP_DF: float | None = None
 FIELDS = (
     "comment_id, product_id, title, body, advantages, disadvantages, rating, recommendation, likes"
 )
@@ -123,6 +124,7 @@ class ReviewIndex(BM25Index):
             self.by_product[chunk.product_id].append(chunk.chunk_id)
         self.fit([c.chunk_id for c in chunks], [tokenize(c.text) for c in chunks])
         self._position = {chunk_id: i for i, chunk_id in enumerate(self._ids)}
+        self._max_idf = math.log(1.0 + (len(self._ids) + 0.5) / 0.5)
         self.stop_terms: set[str] = set()
         if stop_df is not None:
             limit = stop_df * len(self._ids)
@@ -132,11 +134,20 @@ class ReviewIndex(BM25Index):
         return self
 
     def search_product(
-        self, product_id: int, query: str, top_k: int = 5
+        self,
+        product_id: int,
+        query: str,
+        top_k: int = 5,
+        min_coverage: float = 0.0,
     ) -> list[tuple[Chunk, float]]:
+        """BM25 within one product. A chunk must match at least min_coverage of the query's
+        total IDF weight; terms missing from the index count at maximum weight."""
         allowed = {self._position[cid] for cid in self.by_product.get(product_id, ())}
+        terms = set(tokenize(query)) - self.stop_terms
+        total_weight = sum(self._idf.get(term, self._max_idf) for term in terms)
         scores: dict[int, float] = defaultdict(float)
-        for term in set(tokenize(query)) - self.stop_terms:
+        matched: dict[int, float] = defaultdict(float)
+        for term in terms:
             entries = self._postings.get(term)
             if entries is None:
                 continue
@@ -146,7 +157,13 @@ class ReviewIndex(BM25Index):
                     continue
                 length_norm = 1.0 - self.b + self.b * self._lengths[position] / self._avgdl
                 scores[position] += idf * count * (self.k1 + 1.0) / (count + self.k1 * length_norm)
-        ranked = sorted(scores.items(), key=lambda item: (-item[1], item[0]))[:top_k]
+                matched[position] += idf
+        kept = [
+            (position, score)
+            for position, score in scores.items()
+            if total_weight > 0 and matched[position] / total_weight >= min_coverage
+        ]
+        ranked = sorted(kept, key=lambda item: (-item[1], item[0]))[:top_k]
         return [(self.chunks[self._ids[position]], score) for position, score in ranked]
 
     def top_reviews(self, product_id: int, top_k: int = 5) -> list[Chunk]:

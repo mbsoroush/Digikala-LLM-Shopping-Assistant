@@ -110,3 +110,23 @@ def test_frequent_terms_are_ignored_when_stop_df_is_set():
     assert filtered.search_product(1, "و خوب") == []
     hits = filtered.search_product(1, "و خوب الف")
     assert [chunk.chunk_id for chunk, _ in hits] == [100]
+
+
+def test_min_coverage_rejects_chunks_that_match_only_common_terms():
+    rows = [
+        (1, 1, None, "نشت میکنه", None, None, None, None, 0),
+        (2, 1, None, "خوب کار میکنه", None, None, None, None, 0),
+        (3, 1, None, "عالی کار میکنه", None, None, None, None, 0),
+        (4, 1, None, "سریع کار میکنه", None, None, None, None, 0),
+        (5, 1, None, "ارزون", None, None, None, None, 0),
+    ]
+    index = ReviewIndex().fit_chunks(chunks_from_rows(rows))
+
+    loose = index.search_product(1, "نشت میکنه", 10)
+    strict = index.search_product(1, "نشت میکنه", 10, min_coverage=0.5)
+
+    assert len(loose) == 4
+    assert [chunk.comment_id for chunk, _ in strict] == [1]
+    assert index.search_product(1, "نشت ناشناخته", 10, min_coverage=0.5) == []
+    relaxed = index.search_product(1, "نشت ناشناخته", 10, min_coverage=0.3)
+    assert [chunk.comment_id for chunk, _ in relaxed] == [1]
