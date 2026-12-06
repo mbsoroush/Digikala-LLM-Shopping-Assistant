@@ -236,3 +236,4 @@ AGENTS.md
 .cursor/
 scratch/
 mlflow.db
+.DS_Store
