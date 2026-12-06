@@ -24,6 +24,7 @@ from digikala_assistant.retrieval.text import tokenize
 app = typer.Typer(add_completion=False)
 
 MAX_CHARS = 700
+STOP_DF = 0.05
 FIELDS = (
     "comment_id, product_id, title, body, advantages, disadvantages, rating, recommendation, likes"
 )
@@ -115,13 +116,19 @@ def chunks_from_rows(rows: Iterable[Sequence], max_chars: int = MAX_CHARS) -> li
 class ReviewIndex(BM25Index):
     """BM25 over review chunks with per-product search."""
 
-    def fit_chunks(self, chunks: Sequence[Chunk]) -> ReviewIndex:
+    def fit_chunks(self, chunks: Sequence[Chunk], stop_df: float | None = None) -> ReviewIndex:
         self.chunks = {chunk.chunk_id: chunk for chunk in chunks}
         self.by_product: dict[int, list[int]] = defaultdict(list)
         for chunk in chunks:
             self.by_product[chunk.product_id].append(chunk.chunk_id)
         self.fit([c.chunk_id for c in chunks], [tokenize(c.text) for c in chunks])
         self._position = {chunk_id: i for i, chunk_id in enumerate(self._ids)}
+        self.stop_terms: set[str] = set()
+        if stop_df is not None:
+            limit = stop_df * len(self._ids)
+            self.stop_terms = {
+                term for term, entries in self._postings.items() if len(entries) > limit
+            }
         return self
 
     def search_product(
@@ -129,7 +136,7 @@ class ReviewIndex(BM25Index):
     ) -> list[tuple[Chunk, float]]:
         allowed = {self._position[cid] for cid in self.by_product.get(product_id, ())}
         scores: dict[int, float] = defaultdict(float)
-        for term in set(tokenize(query)):
+        for term in set(tokenize(query)) - self.stop_terms:
             entries = self._postings.get(term)
             if entries is None:
                 continue
@@ -157,7 +164,8 @@ def build_index(
     con: duckdb.DuckDBPyConnection, index_sample: Path, max_chars: int = MAX_CHARS
 ) -> ReviewIndex:
     rows = con.execute(f"SELECT {FIELDS} FROM read_parquet('{index_sample}')").fetchall()
-    return ReviewIndex().fit_chunks(chunks_from_rows(rows, max_chars))
+    chunks = chunks_from_rows(rows, max_chars)
+    return ReviewIndex().fit_chunks(chunks, stop_df=STOP_DF)
 
 
 def popular_products(

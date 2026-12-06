@@ -92,3 +92,21 @@ def test_top_reviews_orders_by_likes_then_length_and_skips_later_parts():
     assert [chunk.comment_id for chunk in top] == [2, 1, 3, 4]
     assert all(chunk.part == 0 for chunk in top)
     assert index.top_reviews(1, 2)[0].comment_id == 2
+
+
+def test_frequent_terms_are_ignored_when_stop_df_is_set():
+    words = ["الف", "ب", "ج", "د", "ه"]
+    rows = [
+        (number, 1, None, f"و خوب {word}", None, None, None, None, 0)
+        for number, word in enumerate(words, start=1)
+    ]
+    chunks = chunks_from_rows(rows)
+    plain = ReviewIndex().fit_chunks(chunks)
+    filtered = ReviewIndex().fit_chunks(chunks, stop_df=0.5)
+
+    assert plain.stop_terms == set()
+    assert filtered.stop_terms == {"و", "خوب"}
+    assert len(plain.search_product(1, "و خوب")) == 5
+    assert filtered.search_product(1, "و خوب") == []
+    hits = filtered.search_product(1, "و خوب الف")
+    assert [chunk.chunk_id for chunk, _ in hits] == [100]
