@@ -1,0 +1,175 @@
+{
+  "annotator": "claude",
+  "batch": 2,
+  "grading": "2 = answers the question directly; 1 = related, indirect; unlisted reviews are 0; review numbers refer to batch_02.txt",
+  "products": {
+    "B2P1": {
+      "questions": [
+        {
+          "id": "B2P1-Q1",
+          "text": "این ماسک شب اصله یا تقلبی؟",
+          "kind": "answerable",
+          "grade2": [1, 6, 23],
+          "grade1": [3, 8, 13],
+          "basis": "2: an authenticity check result (fake per a drug-authority lookup in 1, original in 6 and 23). 1: could not verify authenticity (3), differs from its photo (8), matches the photos (13)."
+        },
+        {
+          "id": "B2P1-Q2",
+          "text": "واقعاً روی پوست تاثیر داره یا فقط تبلیغه؟",
+          "kind": "answerable",
+          "grade2": [3, 10, 11, 12, 13, 14, 16, 17, 20, 21, 24, 25, 27, 28, 29, 30],
+          "grade1": [4, 5, 9, 22, 26],
+          "basis": "2: states an observed effect or its absence (brightening, softening, hydration, no change). 1: general praise or side remarks about skin feel."
+        },
+        {
+          "id": "B2P1-Q3",
+          "text": "تو دوران بارداری میشه ازش استفاده کرد؟",
+          "kind": "unanswerable",
+          "grade2": [],
+          "grade1": [28, 30],
+          "basis": "No review mentions pregnancy. 1: no side effects (28), usage warning about eyes and lips (30)."
+        }
+      ]
+    },
+    "B2P2": {
+      "questions": [
+        {
+          "id": "B2P2-Q1",
+          "text": "این کتاب برای چه سنی مناسبه؟",
+          "kind": "answerable",
+          "grade2": [6, 8, 11, 14, 15, 17, 18, 20, 21],
+          "grade1": [4, 5, 7, 12, 13],
+          "basis": "2: names an age group or school stage and whether it suits (too heavy for 4, liked by a 9-year-old, early elementary, 4 to 6). 1: suited to educators or small kids without a clear age."
+        },
+        {
+          "id": "B2P2-Q2",
+          "text": "بچه خودش میتونه بخونه یا باید والدین و مربی باهاش کار کنن؟",
+          "kind": "answerable",
+          "grade2": [4, 5, 12, 13, 14, 15, 20],
+          "grade1": [18],
+          "basis": "2: says it is mainly for parents or educators, is activity based, or is read aloud. 1: question-and-answer part at the end of each story (18)."
+        },
+        {
+          "id": "B2P2-Q3",
+          "text": "جلدش سخته یا شومیز؟",
+          "kind": "unanswerable",
+          "grade2": [],
+          "grade1": [10],
+          "basis": "No review describes the binding. 1: a remark about its appearance and graphics (10)."
+        }
+      ]
+    },
+    "B2P3": {
+      "questions": [
+        {
+          "id": "B2P3-Q1",
+          "text": "سایزبندیش چطوره؟ چه سایزی بگیرم؟",
+          "kind": "answerable",
+          "grade2": [8, 15, 18, 21, 22, 24, 27, 28, 29],
+          "grade1": [],
+          "basis": "2: explicit sizing advice, the size the buyer ordered, or how it fit (length short, take one size up, very big on a 12-year-old)."
+        },
+        {
+          "id": "B2P3-Q2",
+          "text": "گرمه؟ برای زمستون مناسبه؟",
+          "kind": "answerable",
+          "grade2": [11, 15, 17, 21, 24, 27, 28],
+          "grade1": [8, 10, 16, 26],
+          "basis": "2: states it is warm or what to wear under it. 1: remarks about the inner lining or fleece."
+        },
+        {
+          "id": "B2P3-Q3",
+          "text": "بعد از شستن رنگش نمیره؟",
+          "kind": "unanswerable",
+          "grade2": [],
+          "grade1": [],
+          "basis": "No review mentions washing or colour fastness. Reviews 18 and 30 mention shedding lint, which I did not count."
+        }
+      ]
+    },
+    "B2P4": {
+      "questions": [
+        {
+          "id": "B2P4-Q1",
+          "text": "با یک بار کشیدن موها رو کامل صاف میکنه؟",
+          "kind": "answerable",
+          "grade2": [1, 2, 3, 7, 10, 18, 20, 21, 25],
+          "grade1": [14, 16],
+          "basis": "2: says whether one pass straightens (21 says it needs two). 1: good heat (14), can also curl (16)."
+        },
+        {
+          "id": "B2P4-Q2",
+          "text": "دوام داره یا زود خراب میشه؟",
+          "kind": "answerable",
+          "grade2": [8, 15, 24],
+          "grade1": [10, 20],
+          "basis": "2: a technical fault (8), burst after two uses (15), two years of use (24). 1: strong cord (10), plastic lock (20)."
+        },
+        {
+          "id": "B2P4-Q3",
+          "text": "گارانتی داره؟",
+          "kind": "unanswerable",
+          "grade2": [],
+          "grade1": [22],
+          "basis": "No review mentions a warranty. 1: the seller is authentic (22)."
+        }
+      ]
+    },
+    "B2P5": {
+      "questions": [
+        {
+          "id": "B2P5-Q1",
+          "text": "ابعاد پازل چقدره؟ خیلی کوچیکه؟",
+          "kind": "answerable",
+          "grade2": [3, 4, 7, 21, 23, 25],
+          "grade1": [8, 15],
+          "basis": "2: calls it small or gives dimensions (15 cm in 4, about 20 by 20 in 23). 1: size judged acceptable for the price or the age."
+        },
+        {
+          "id": "B2P5-Q2",
+          "text": "برای چه سنی مناسبه؟",
+          "kind": "answerable",
+          "grade2": [2, 5, 15, 16, 17, 26],
+          "grade1": [10],
+          "basis": "2: names an age (3, 4, under 5, 5 and up). 1: a niece liked it with no age given."
+        },
+        {
+          "id": "B2P5-Q3",
+          "text": "قطعاتش چوبیه یا مقوایی؟",
+          "kind": "unanswerable",
+          "grade2": [],
+          "grade1": [6, 29],
+          "basis": "No review names the material. 1: very thin and fragile (6), thin with bad glue (29)."
+        }
+      ]
+    },
+    "B2P6": {
+      "questions": [
+        {
+          "id": "B2P6-Q1",
+          "text": "باتریش چقدر دوام میاره؟",
+          "kind": "answerable",
+          "grade2": [1, 7, 12, 19, 21, 22, 24],
+          "grade1": [2, 4, 5, 8, 18, 23],
+          "basis": "2: states runtime or how the battery performs (40 minutes, 15 minutes, dims after a while). 1: battery type, replaceability, charging indicator, or powerbank workaround."
+        },
+        {
+          "id": "B2P6-Q2",
+          "text": "نورش چقدره؟ تا چند متر جلو رو روشن میکنه؟",
+          "kind": "answerable",
+          "grade2": [1, 3, 4, 5, 7, 9, 12, 13, 15, 18, 21, 23],
+          "grade1": [2, 6, 22],
+          "basis": "2: brightness, range in metres, or beam spread (100 m in 4, 40 m in 13). 1: LED quality, adjustable brightness, or general praise as a lamp."
+        },
+        {
+          "id": "B2P6-Q3",
+          "text": "ضد آب هست؟ زیر بارون خراب نمیشه؟",
+          "kind": "unanswerable",
+          "grade2": [],
+          "grade1": [],
+          "basis": "No review mentions water or rain."
+        }
+      ]
+    }
+  }
+}

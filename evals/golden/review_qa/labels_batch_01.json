@@ -1,0 +1,175 @@
+{
+  "annotator": "claude",
+  "batch": 1,
+  "grading": "2 = answers the question directly; 1 = related, indirect; unlisted reviews are 0; review numbers refer to batch_01.txt",
+  "products": {
+    "B1P1": {
+      "questions": [
+        {
+          "id": "B1P1-Q1",
+          "text": "این ضدعفونی‌کننده اصله یا تقلبی میفرستن؟",
+          "kind": "answerable",
+          "grade2": [1, 2, 3, 6, 8, 9, 11, 12],
+          "grade1": [4, 7, 10, 13, 30],
+          "basis": "2: says the bottle was fake or not original, or (review 3) that this one was genuine. 1: water or thinner smell and wrong-item complaints that hint at a counterfeit, and the 70% alcohol test."
+        },
+        {
+          "id": "B1P1-Q2",
+          "text": "درصد الکلش چقدره و واقعاً ضدعفونی میکنه؟",
+          "kind": "answerable",
+          "grade2": [11, 14, 30],
+          "grade1": [1, 4, 7, 9, 18, 21, 23],
+          "basis": "2: a measured percentage (70%, and 10% in a suspected fake) or an explicit statement that the alcohol percentage is good. 1: general disinfecting claims or a missing alcohol smell."
+        },
+        {
+          "id": "B1P1-Q3",
+          "text": "برای ضدعفونی زخم یا پوست آسیب‌دیده هم میشه ازش استفاده کرد؟",
+          "kind": "unanswerable",
+          "grade2": [],
+          "grade1": [],
+          "basis": "No review mentions wounds or damaged skin."
+        }
+      ]
+    },
+    "B1P2": {
+      "questions": [
+        {
+          "id": "B1P2-Q1",
+          "text": "اندازه‌ی این دفتر چطوره؟ خیلی کوچیکه؟",
+          "kind": "answerable",
+          "grade2": [1, 2, 3, 5, 6, 8, 9, 12, 13, 14, 16, 17, 18, 21, 23, 24, 25, 26, 27, 28],
+          "grade1": [20],
+          "basis": "2: explicit statements about the size (small, pocket-size, fits in a bag). 1: review 20 hints at a limit on what fits."
+        },
+        {
+          "id": "B1P2-Q2",
+          "text": "برای هدیه دادن مناسبه؟",
+          "kind": "answerable",
+          "grade2": [11, 30],
+          "grade1": [3, 22, 24],
+          "basis": "2: bought as a gift and says it suits. 1: a child or daughter liked it."
+        },
+        {
+          "id": "B1P2-Q3",
+          "text": "اگه با روان‌نویس روش بنویسم جوهر به صفحه‌ی پشتی نمیزنه؟",
+          "kind": "unanswerable",
+          "grade2": [],
+          "grade1": [12, 17, 24],
+          "basis": "No review mentions ink bleeding through. 1: paper thickness or quality remarks."
+        }
+      ]
+    },
+    "B1P3": {
+      "questions": [
+        {
+          "id": "B1P3-Q1",
+          "text": "این جورابا دوام دارن یا زود سوراخ میشن؟",
+          "kind": "answerable",
+          "grade2": [3, 6, 14, 16, 17, 21, 25, 28, 30],
+          "grade1": [1, 2, 9, 18, 22, 24, 26],
+          "basis": "2: holes, fuzzing or pilling, or stated durability. 1: general quality remarks."
+        },
+        {
+          "id": "B1P3-Q2",
+          "text": "برای تابستون مناسبه؟ پا عرق نمیکنه و بو نمیگیره؟",
+          "kind": "answerable",
+          "grade2": [12, 28, 29, 30],
+          "grade1": [13, 27],
+          "basis": "2: sweating and plastic content for summer (29), or no smell (12, 28, 30). 1: warmth and plastic remarks."
+        },
+        {
+          "id": "B1P3-Q3",
+          "text": "سایزش برای پای ۴۵ به بالا هم جور میشه؟",
+          "kind": "unanswerable",
+          "grade2": [],
+          "grade1": [],
+          "basis": "No review mentions foot size or fit."
+        }
+      ]
+    },
+    "B1P4": {
+      "questions": [
+        {
+          "id": "B1P4-Q1",
+          "text": "این زعفران اصله یا تقلبی؟",
+          "kind": "answerable",
+          "grade2": [1, 2, 3, 11, 12, 19, 21, 25, 27, 28, 30],
+          "grade1": [4, 5, 6, 8, 14, 17, 18, 22, 26, 29],
+          "basis": "2: states it is fake, dyed or mixed, or (review 3) that it tasted like real saffron. 1: no colour or aroma, differs from the photo, or the buyer is unsure."
+        },
+        {
+          "id": "B1P4-Q2",
+          "text": "وزنش واقعاً یک مثقاله؟",
+          "kind": "answerable",
+          "grade2": [25, 29],
+          "grade1": [7, 12, 13],
+          "basis": "2: weighed it or states the weight is well below a mithqal. 1: comments on the amount or on how much real saffron it holds."
+        },
+        {
+          "id": "B1P4-Q3",
+          "text": "چند ماه میشه نگهش داشت بدون اینکه عطرش بره؟",
+          "kind": "unanswerable",
+          "grade2": [],
+          "grade1": [],
+          "basis": "No review mentions storage or shelf life."
+        }
+      ]
+    },
+    "B1P5": {
+      "questions": [
+        {
+          "id": "B1P5-Q1",
+          "text": "طول سیمش چقدره؟ کوتاه نیست؟",
+          "kind": "answerable",
+          "grade2": [2, 11, 13, 15, 20, 21, 30],
+          "grade1": [22],
+          "basis": "2: says the cable is short, gives its length, or (review 20) calls it long. 1: review 22 calls the size suitable."
+        },
+        {
+          "id": "B1P5-Q2",
+          "text": "با پلی‌استیشن ۳ هم کار میکنه؟",
+          "kind": "answerable",
+          "grade2": [7, 12],
+          "grade1": [3, 11, 14],
+          "basis": "2: says it is for PS2 and not PS3 (7), or that it works for a PS3 on an old TV (12). 1: works with PS1."
+        },
+        {
+          "id": "B1P5-Q3",
+          "text": "با ایکس‌باکس ۳۶۰ هم وصل میشه؟",
+          "kind": "unanswerable",
+          "grade2": [],
+          "grade1": [],
+          "basis": "No review mentions Xbox."
+        }
+      ]
+    },
+    "B1P6": {
+      "questions": [
+        {
+          "id": "B1P6-Q1",
+          "text": "دود و بو داره؟ تو تراس یا فضای بسته میشه روشنش کرد؟",
+          "kind": "answerable",
+          "grade2": [8, 10, 12, 20, 21, 25, 28, 30],
+          "grade1": [13],
+          "basis": "2: states smoke or smell level, or where it can be used. 1: calls it clean."
+        },
+        {
+          "id": "B1P6-Q2",
+          "text": "راحت روشن میشه یا دیر آتیش میگیره؟",
+          "kind": "answerable",
+          "grade2": [2, 4, 10, 13, 23, 30],
+          "grade1": [],
+          "basis": "2: says it lights easily, or slowly, or needs a fire starter."
+        },
+        {
+          "id": "B1P6-Q3",
+          "text": "تو اتاق بسته که روشنش کنم خطر مسمومیت با گاز نداره؟",
+          "kind": "unanswerable",
+          "grade2": [],
+          "grade1": [8, 12, 20, 21, 25],
+          "basis": "No review addresses gas poisoning. 1: smoke and smell remarks and the open-space-only note."
+        }
+      ]
+    }
+  }
+}
