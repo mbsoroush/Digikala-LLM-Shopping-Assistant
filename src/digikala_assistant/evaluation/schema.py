@@ -25,7 +25,7 @@ class Task(StrEnum):
 class Provenance(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    source: Literal["human", "llm_paraphrase", "template"]
+    source: Literal["human", "llm_paraphrase", "llm_annotated", "template"]
     generator: str | None = None
     verified_by: str | None = None
     verified_at: str | None = None
