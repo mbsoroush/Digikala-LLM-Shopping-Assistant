@@ -1,0 +1,16 @@
+{
+  "batch": 1,
+  "rule": "Hard disagreements (2 vs 0) adjudicated by the first annotator; every other disagreement merges as the lower grade.",
+  "overrides": {
+    "B1P3-Q1": {"29": 1},
+    "B1P3-Q2": {"28": 2},
+    "B1P4-Q1": {"9": 1, "13": 1, "16": 1, "23": 2},
+    "B1P6-Q2": {"26": 2}
+  },
+  "reasons": {
+    "B1P3-Q1": "29 is about summer heat and plastic content; only 'good stitching' hints at durability.",
+    "B1P3-Q2": "28 says the foot neither smelled nor got holes.",
+    "B1P4-Q1": "9, 13, 16 are quality praise without an authenticity statement; 23 reports a colour-release test.",
+    "B1P6-Q2": "26 says the firewood catches fire well and easily."
+  }
+}
