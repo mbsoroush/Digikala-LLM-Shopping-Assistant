@@ -1,0 +1,12 @@
+{
+  "batch": 2,
+  "rule": "Hard disagreements (2 vs 0) adjudicated by the first annotator; every other disagreement merges as the lower grade.",
+  "overrides": {
+    "B2P2-Q1": {"14": 1},
+    "B2P3-Q1": {"18": 2}
+  },
+  "reasons": {
+    "B2P2-Q1": "14 names an audience (kindergartens, educators), not an age or school stage.",
+    "B2P3-Q1": "18 says the length was too short for the buyer, who returned it."
+  }
+}
