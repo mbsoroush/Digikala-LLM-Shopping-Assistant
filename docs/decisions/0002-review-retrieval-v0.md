@@ -33,3 +33,19 @@ generation would treat it as evidence.
 - Near-synonyms such as "قیمت خوب" and "قیمت مناسب" are a lexical gap that dense retrieval
   should close.
 - The default coverage value and the filler list are decided on labeled data, not by hand.
+
+## Results on the golden review-QA set (dev split, 12 answerable and 6 unanswerable questions)
+
+BM25 baseline: nDCG@5 0.645 (95% interval 0.494 to 0.799), MRR 0.90, recall@5 0.39,
+recall@10 0.58. It returned reviews for 5 of the 6 unanswerable questions, so lexical
+retrieval almost never abstains.
+
+- Coverage 0.3 abstained on all 6 unanswerable questions but also on 4 of 12 answerable
+  ones, with nDCG@5 down by 0.338 (interval -0.553 to -0.139). At 0.5 and 0.7 it abstained
+  on 10 and 11 of 12 answerable questions.
+- Frequency-based stop-term cutoffs (5% and 15%) changed nothing measurable: paired
+  differences straddle zero and abstention is unchanged.
+
+Decision: both options stay off. Abstention needs a relevance signal beyond word overlap,
+which dense scores, a reranker, and the answer verifier are evaluated for next. The dev set
+is small, so these are directional results; the test split is untouched.
