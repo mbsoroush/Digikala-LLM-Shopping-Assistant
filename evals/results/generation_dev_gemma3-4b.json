@@ -1,0 +1,59 @@
+{
+  "embedder": "bge-m3",
+  "k": 5,
+  "model": "gemma3:4b",
+  "modes": {
+    "hybrid": {
+      "scores": {
+        "abstained_answerable": 2,
+        "abstained_unanswerable": 6,
+        "answerable": 12,
+        "answered": 10,
+        "citation_precision": 0.9310344827586207,
+        "cited": 29,
+        "cited_direct": 23,
+        "cited_relevant": 27,
+        "format_ok": 18,
+        "invalid_ids": 0,
+        "n": 18,
+        "parsed": 18,
+        "unanswerable": 6
+      },
+      "timing": {
+        "errors": 0,
+        "latency_p50_s": 2.0912,
+        "latency_p95_s": 3.8138,
+        "mean_input_tokens": 738.2222222222222,
+        "mean_output_tokens": 60.888888888888886,
+        "requests": 18
+      }
+    },
+    "random": {
+      "scores": {
+        "abstained_answerable": 8,
+        "abstained_unanswerable": 6,
+        "answerable": 12,
+        "answered": 4,
+        "citation_precision": 0.875,
+        "cited": 8,
+        "cited_direct": 7,
+        "cited_relevant": 7,
+        "format_ok": 18,
+        "invalid_ids": 0,
+        "n": 18,
+        "parsed": 18,
+        "unanswerable": 6
+      },
+      "timing": {
+        "errors": 0,
+        "latency_p50_s": 0.6752,
+        "latency_p95_s": 1.958,
+        "mean_input_tokens": 686.7777777777778,
+        "mean_output_tokens": 22.333333333333332,
+        "requests": 18
+      }
+    }
+  },
+  "prompt": "review_qa_v1",
+  "split": "dev"
+}
