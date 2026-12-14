@@ -202,6 +202,7 @@ def main(
     limit: int = 0,
     show: int = 3,
     seed: int = 42,
+    prompt: str = PROMPT_VERSION,
     base_url: str = "http://localhost:11434",
     out_dir: Path = Path("evals/results"),
 ) -> None:
@@ -218,10 +219,10 @@ def main(
     )
     if limit:
         items = items[:limit]
-    typer.echo(f"split={split} questions={len(items)} model={model} prompt={PROMPT_VERSION}")
+    typer.echo(f"split={split} questions={len(items)} model={model} prompt={prompt}")
 
     by_product, fused, dense_top = retrieve(items, index_sample, embedder, depth)
-    system_prompt = load_prompt()
+    system_prompt = load_prompt(prompt)
     ledger = Ledger()
     summaries: dict[str, Any] = {}
     records: list[dict[str, Any]] = []
@@ -252,13 +253,15 @@ def main(
     out_dir.mkdir(parents=True, exist_ok=True)
     safe_model = model.replace(":", "-").replace("/", "-")
     stem = f"generation_{split}_{safe_model}{f'_limit{limit}' if limit else ''}"
+    if prompt != PROMPT_VERSION:
+        stem += f"_{prompt}"
     (out_dir / f"{stem}.jsonl").write_text(
         "\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n", encoding="utf-8"
     )
     payload = {
         "model": model,
         "embedder": embedder,
-        "prompt": PROMPT_VERSION,
+        "prompt": prompt,
         "split": split,
         "k": k,
         "modes": summaries,
