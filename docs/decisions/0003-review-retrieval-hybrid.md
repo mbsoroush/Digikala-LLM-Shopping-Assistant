@@ -44,3 +44,18 @@ questions.
 - Labels are LLM-made, and relevance judged by LLMs may favor semantic matching.
 - Fusion depth and constant are untuned defaults. Embedding speed and memory were not
   measured. The test split has not been used.
+
+## Update 2026-12-13
+
+Dev results after re-grading truncated reviews (12 answerable, 6 unanswerable questions):
+
+| Retriever | nDCG@5 | recall@10 | nDCG@5 gain over BM25 | abstention AUC |
+|---|---|---|---|---|
+| BM25 | 0.633 | 0.575 | n/a | 0.89 |
+| BGE-M3 | 0.771 | 0.651 | +0.138 [+0.006, +0.271] | 0.99 |
+| Hybrid with BGE-M3 | 0.774 | 0.650 | +0.141 [+0.066, +0.220] | n/a |
+| e5-large | 0.742 | 0.661 | +0.109 [-0.065, +0.284] | 0.82 |
+| Hybrid with e5-large | 0.775 | 0.636 | +0.141 [+0.064, +0.220] | n/a |
+
+Hybrid retrieval still beats BM25. It is level with BGE-M3 alone, and the two hybrids are level
+with each other, so this set does not show a benefit of fusion over dense retrieval.

@@ -120,7 +120,8 @@ def test_load_reviews_orders_by_id_joins_fields_and_truncates(tmp_path):
         ],
     )
 
-    reviews = load_reviews(duckdb.connect(), index_path, 1)
+    assert len(load_reviews(duckdb.connect(), index_path, 1)[0][1]) == 400
+    reviews = load_reviews(duckdb.connect(), index_path, 1, max_chars=300)
 
     assert [comment_id for comment_id, _ in reviews] == [10, 20, 30]
     assert len(reviews[0][1]) == 300 and reviews[0][1].endswith("…")

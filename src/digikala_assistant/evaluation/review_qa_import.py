@@ -22,6 +22,7 @@ from digikala_assistant.evaluation.agreement import (
     load_json_lenient,
     normalize_second,
 )
+from digikala_assistant.evaluation.review_qa_regrade import Regrade
 from digikala_assistant.evaluation.schema import (
     GoldenItem,
     Provenance,
@@ -56,6 +57,7 @@ def build_items(
     adjudication: Mapping[str, Any] | None,
     mapping: Mapping[str, Any],
     rule: str = "min",
+    regrade: Regrade | None = None,
 ) -> list[GoldenItem]:
     first = first_annotator_grades(first_labels)
     overrides_all = (adjudication or {}).get("overrides", {})
@@ -73,6 +75,8 @@ def build_items(
             a, _ = grade_vector(n_reviews, *first[qid])
             b, _ = grade_vector(n_reviews, *second[qid])
             overrides = {int(key): value for key, value in overrides_all.get(qid, {}).items()}
+            if regrade:
+                a, b, overrides = regrade.apply(label, qid, a, b, overrides)
             merged = merge_grades(a, b, overrides, rule)
             relevant = [
                 ReviewJudgment(comment_id=review_map[str(position)], grade=grade)
@@ -134,6 +138,10 @@ def main(
     labels_dir: Path = Path("evals/golden/review_qa"),
     batches: str = "1,2",
 ) -> None:
+    regrade = Regrade.load(labels_dir)
+    if regrade and (pending := regrade.pending()):
+        typer.echo("needs adjudication:\n" + "\n".join(pending))
+        raise typer.Exit(1)
     variants: dict[str, list[GoldenItem]] = {rule: [] for rule in RULES}
     overrides_applied = 0
     for number in [int(part) for part in batches.split(",") if part.strip()]:
@@ -148,7 +156,9 @@ def main(
             adjudication = load_json_lenient(adjudication_file)
             overrides_applied += sum(len(v) for v in adjudication["overrides"].values())
         for rule in RULES:
-            variants[rule] += build_items(first_labels, second, adjudication, mapping, rule)
+            variants[rule] += build_items(
+                first_labels, second, adjudication, mapping, rule, regrade
+            )
     typer.echo(f"adjudication overrides applied: {overrides_applied}")
     for rule, items in variants.items():
         name = "golden_review_qa.jsonl" if rule == "min" else "golden_review_qa_max.jsonl"

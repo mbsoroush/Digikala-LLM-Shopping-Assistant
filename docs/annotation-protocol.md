@@ -42,3 +42,14 @@ the question.
 - Both annotators may share blind spots, and neither is a native reader of colloquial Persian.
 - 36 questions is small, so metrics carry wide intervals.
 - A human spot check of a sample of items would upgrade the claim.
+
+## Re-grade of truncated reviews
+
+The first annotation export cut reviews at 300 characters. 22 of 340 reviews were affected.
+Claude and ChatGPT re-graded them in full for every question on the same product, each in a
+fresh chat. Re-grades replace the earlier grades and adjudications for those reviews only.
+The two hard disagreements were adjudicated by Claude, not blind to annotator identity.
+Under the lower-grade merge, 9 grades changed (5 up, 4 down).
+
+Limitations: the reported agreement (kappa) was measured on the original labels. One review
+exceeds 600 characters and is still cut in the generation context.

@@ -21,7 +21,7 @@ from digikala_assistant.retrieval.reviews import review_text
 
 app = typer.Typer(add_completion=False)
 
-MAX_REVIEW_CHARS = 300
+MAX_REVIEW_CHARS = 10_000
 
 
 @dataclass(frozen=True)

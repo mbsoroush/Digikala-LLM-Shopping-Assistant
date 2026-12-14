@@ -49,3 +49,8 @@ retrieval almost never abstains.
 Decision: both options stay off. Abstention needs a relevance signal beyond word overlap,
 which dense scores, a reranker, and the answer verifier are evaluated for next. The dev set
 is small, so these are directional results; the test split is untouched.
+
+## Update 2026-12-13
+
+Truncated reviews were re-graded (see docs/annotation-protocol.md). BM25 dev nDCG@5 is now
+0.633. Current figures are in evals/results/review_retrieval_dev.json.

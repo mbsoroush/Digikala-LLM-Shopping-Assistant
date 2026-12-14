@@ -1,0 +1,48 @@
+
+{
+  "B1P1": {
+    "Q1": {"grade2": [11], "grade1": []},
+    "Q2": {"grade2": [11], "grade1": []},
+    "Q3": {"grade2": [], "grade1": []}
+  },
+  "B1P3": {
+    "Q1": {"grade2": [], "grade1": []},
+    "Q2": {"grade2": [29], "grade1": []},
+    "Q3": {"grade2": [], "grade1": []}
+  },
+  "B1P4": {
+    "Q1": {"grade2": [25], "grade1": []},
+    "Q2": {"grade2": [25], "grade1": []},
+    "Q3": {"grade2": [], "grade1": []}
+  },
+  "B1P5": {
+    "Q1": {"grade2": [26], "grade1": []},
+    "Q2": {"grade2": [], "grade1": [14, 26]},
+    "Q3": {"grade2": [], "grade1": []}
+  },
+  "B1P6": {
+    "Q1": {"grade2": [26], "grade1": [1, 16]},
+    "Q2": {"grade2": [], "grade1": [1, 16, 26]},
+    "Q3": {"grade2": [], "grade1": []}
+  },
+  "B2P1": {
+    "Q1": {"grade2": [6], "grade1": []},
+    "Q2": {"grade2": [30], "grade1": [11]},
+    "Q3": {"grade2": [], "grade1": []}
+  },
+  "B2P3": {
+    "Q1": {"grade2": [24], "grade1": []},
+    "Q2": {"grade2": [24], "grade1": [19]},
+    "Q3": {"grade2": [], "grade1": []}
+  },
+  "B2P5": {
+    "Q1": {"grade2": [28], "grade1": []},
+    "Q2": {"grade2": [], "grade1": []},
+    "Q3": {"grade2": [], "grade1": []}
+  },
+  "B2P6": {
+    "Q1": {"grade2": [3, 4, 7, 12], "grade1": [23]},
+    "Q2": {"grade2": [3, 4, 7, 12], "grade1": [23, 2]},
+    "Q3": {"grade2": [], "grade1": []}
+  }
+}

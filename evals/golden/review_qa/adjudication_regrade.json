@@ -1,0 +1,11 @@
+{
+  "rule": "Hard disagreements on re-graded reviews, adjudicated by Claude, not blind to annotator identity.",
+  "overrides": {
+    "B1P6-Q1": {"26": 0},
+    "B2P6-Q1": {"3": 0}
+  },
+  "reasons": {
+    "B1P6-Q1": "26: says nothing about smoke, smell or enclosed spaces; only mentions sitting outside.",
+    "B2P6-Q1": "3: covers light, price and car charging, not battery life."
+  }
+}
