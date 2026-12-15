@@ -1,0 +1,27 @@
+{
+  "model": "gemma3-4b",
+  "prompt": "review_qa_v1",
+  "scores": {
+    "n": 18,
+    "parsed": 18,
+    "format_ok": 18,
+    "answerable": 12,
+    "answered": 10,
+    "abstained_answerable": 2,
+    "unanswerable": 6,
+    "abstained_unanswerable": 6,
+    "cited": 28,
+    "cited_relevant": 27,
+    "cited_direct": 26,
+    "invalid_ids": 0,
+    "citation_precision": 0.9642857142857143
+  },
+  "timing": {
+    "requests": 18,
+    "errors": 0,
+    "mean_input_tokens": 738.2222222222222,
+    "mean_output_tokens": 57.166666666666664,
+    "latency_p50_s": 1.5442,
+    "latency_p95_s": 125.9584
+  }
+}
