@@ -1,0 +1,696 @@
+{
+ "F001": {
+  "question_id": "qa-B2P6-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F002": {
+  "question_id": "qa-B2P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F003": {
+  "question_id": "qa-B2P5-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F004": {
+  "question_id": "qa-B1P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F005": {
+  "question_id": "qa-B1P3-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F006": {
+  "question_id": "qa-B1P2-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F007": {
+  "question_id": "qa-B1P1-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F008": {
+  "question_id": "qa-B2P5-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F009": {
+  "question_id": "qa-B1P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1",
+   "gemma3-4b_v2"
+  ]
+ },
+ "F010": {
+  "question_id": "qa-B2P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F011": {
+  "question_id": "qa-B2P5-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F012": {
+  "question_id": "qa-B1P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F013": {
+  "question_id": "qa-B2P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F014": {
+  "question_id": "qa-B2P5-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1",
+   "gemma3-4b_v2"
+  ]
+ },
+ "F015": {
+  "question_id": "qa-B2P1-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F016": {
+  "question_id": "qa-B2P6-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F017": {
+  "question_id": "qa-B1P3-Q3",
+  "answerable": false,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F018": {
+  "question_id": "qa-B1P3-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F019": {
+  "question_id": "qa-B2P5-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F020": {
+  "question_id": "qa-B1P3-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F021": {
+  "question_id": "qa-B2P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F022": {
+  "question_id": "qa-B2P5-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1",
+   "gemma3-4b_v2"
+  ]
+ },
+ "F023": {
+  "question_id": "qa-B1P3-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F024": {
+  "question_id": "qa-B1P3-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F025": {
+  "question_id": "qa-B2P6-Q3",
+  "answerable": false,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F026": {
+  "question_id": "qa-B2P5-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F027": {
+  "question_id": "qa-B2P6-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F028": {
+  "question_id": "qa-B1P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F029": {
+  "question_id": "qa-B1P3-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F030": {
+  "question_id": "qa-B2P5-Q3",
+  "answerable": false,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F031": {
+  "question_id": "qa-B2P6-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F032": {
+  "question_id": "qa-B1P3-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F033": {
+  "question_id": "qa-B1P3-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F034": {
+  "question_id": "qa-B1P3-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F035": {
+  "question_id": "qa-B2P6-Q3",
+  "answerable": false,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F036": {
+  "question_id": "qa-B2P1-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F037": {
+  "question_id": "qa-B2P6-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F038": {
+  "question_id": "qa-B1P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F039": {
+  "question_id": "qa-B1P3-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F040": {
+  "question_id": "qa-B1P2-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1",
+   "gemma3-4b_v2"
+  ]
+ },
+ "F041": {
+  "question_id": "qa-B1P3-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F042": {
+  "question_id": "qa-B1P3-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F043": {
+  "question_id": "qa-B1P2-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F044": {
+  "question_id": "qa-B2P6-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F045": {
+  "question_id": "qa-B2P5-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F046": {
+  "question_id": "qa-B2P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F047": {
+  "question_id": "qa-B1P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F048": {
+  "question_id": "qa-B1P3-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F049": {
+  "question_id": "qa-B2P6-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F050": {
+  "question_id": "qa-B1P3-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F051": {
+  "question_id": "qa-B1P1-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F052": {
+  "question_id": "qa-B1P1-Q3",
+  "answerable": false,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F053": {
+  "question_id": "qa-B1P3-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1",
+   "gemma3-4b_v2"
+  ]
+ },
+ "F054": {
+  "question_id": "qa-B2P5-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F055": {
+  "question_id": "qa-B1P2-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F056": {
+  "question_id": "qa-B2P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F057": {
+  "question_id": "qa-B1P2-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1",
+   "gemma3-4b_v2"
+  ]
+ },
+ "F058": {
+  "question_id": "qa-B1P1-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F059": {
+  "question_id": "qa-B1P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F060": {
+  "question_id": "qa-B1P2-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F061": {
+  "question_id": "qa-B1P3-Q3",
+  "answerable": false,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F062": {
+  "question_id": "qa-B2P5-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F063": {
+  "question_id": "qa-B2P6-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F064": {
+  "question_id": "qa-B1P2-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F065": {
+  "question_id": "qa-B2P5-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F066": {
+  "question_id": "qa-B1P3-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F067": {
+  "question_id": "qa-B2P6-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F068": {
+  "question_id": "qa-B1P2-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F069": {
+  "question_id": "qa-B1P1-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F070": {
+  "question_id": "qa-B2P6-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F071": {
+  "question_id": "qa-B2P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F072": {
+  "question_id": "qa-B2P6-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F073": {
+  "question_id": "qa-B2P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F074": {
+  "question_id": "qa-B2P6-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F075": {
+  "question_id": "qa-B1P2-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F076": {
+  "question_id": "qa-B2P5-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F077": {
+  "question_id": "qa-B2P6-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F078": {
+  "question_id": "qa-B2P5-Q3",
+  "answerable": false,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F079": {
+  "question_id": "qa-B2P5-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F080": {
+  "question_id": "qa-B1P2-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1",
+   "gemma3-4b_v2"
+  ]
+ },
+ "F081": {
+  "question_id": "qa-B1P2-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F082": {
+  "question_id": "qa-B2P6-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F083": {
+  "question_id": "qa-B2P6-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F084": {
+  "question_id": "qa-B1P1-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F085": {
+  "question_id": "qa-B2P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F086": {
+  "question_id": "qa-B2P5-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1",
+   "gemma3-4b_v2"
+  ]
+ },
+ "F087": {
+  "question_id": "qa-B1P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F088": {
+  "question_id": "qa-B2P5-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F089": {
+  "question_id": "qa-B2P6-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F090": {
+  "question_id": "qa-B1P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F091": {
+  "question_id": "qa-B1P2-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F092": {
+  "question_id": "qa-B1P2-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ },
+ "F093": {
+  "question_id": "qa-B1P3-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F094": {
+  "question_id": "qa-B1P3-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F095": {
+  "question_id": "qa-B2P6-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F096": {
+  "question_id": "qa-B1P1-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma4-12b_v1"
+  ]
+ },
+ "F097": {
+  "question_id": "qa-B1P1-Q2",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v1"
+  ]
+ },
+ "F098": {
+  "question_id": "qa-B2P6-Q1",
+  "answerable": true,
+  "sources": [
+   "gemma3-4b_v2"
+  ]
+ }
+}

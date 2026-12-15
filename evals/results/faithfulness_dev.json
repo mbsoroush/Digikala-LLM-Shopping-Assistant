@@ -1,0 +1,36 @@
+{
+  "kappa": 0.9190082644628098,
+  "merge": "lower grade",
+  "per_source": {
+    "gemma3-4b_v1": {
+      "n": 29,
+      "supported": 27,
+      "partly_or_better": 28,
+      "unsupported": 1,
+      "wilson95_supported": [
+        0.7803505240414808,
+        0.9808791359020055
+      ]
+    },
+    "gemma3-4b_v2": {
+      "n": 35,
+      "supported": 31,
+      "partly_or_better": 32,
+      "unsupported": 3,
+      "wilson95_supported": [
+        0.7404820521187976,
+        0.9546489414551025
+      ]
+    },
+    "gemma4-12b_v1": {
+      "n": 42,
+      "supported": 41,
+      "partly_or_better": 42,
+      "unsupported": 0,
+      "wilson95_supported": [
+        0.8767851883475174,
+        0.9957847045008997
+      ]
+    }
+  }
+}
