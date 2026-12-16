@@ -1,0 +1,188 @@
+{"id": "route-028bb9a1", "query": "اسباب‌بازی ماشین و هواپیما و قطار می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-041dc159", "query": "تفاوت آب و هوای قاره ای و اقیانوسی چیه؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-0441a0c3", "query": "کلاه و سرپوش زنانه یا مردانه می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-0455ab38", "query": "اجاق و ظرف مخصوص سفر می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-05e4b64f", "query": "کدومش بهتره", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-064ec712", "query": "من پوستم خشکه، از این دوتا کرم کدوم بهتره برام", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-0811f942", "query": "یه اجاق و ظرف سفری ارزون دنبالشم که نظرات خریدارها عالی باشه", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-0820c0e0", "query": "ابعاد پازل چقدره؟ خیلی کوچیکه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-09e78a90", "query": "کدوم هدفون واسه چند ساعت پشت سر هم راحت تره؟", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-0a01a7c8", "query": "وصلم کن به پشتبانی", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-0ab37435", "query": "برای پوست چرب کدوم یکی از این دو تا کرم بهتر جواب میده؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-0d9ab206", "query": "یه رنگ مو می‌خوام که خریدارهاش ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-0f9792db", "query": "پوشک بچه‌ی خوبی می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-1045d88e", "query": "پاک‌کن و غلط‌گیر ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-11e6cbf2", "query": "تو دوران بارداری میشه ازش استفاده کرد؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-139b8aed", "query": "یه موبر می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-148e582c", "query": "اندازه‌ی این دفتر چطوره؟ خیلی کوچیکه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "test"}
+{"id": "route-15429edf", "query": "گرمه؟ برای زمستون مناسبه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "test"}
+{"id": "route-159014a9", "query": "بین این دو مدل عطر کدوم موندگاری و پخش بوی بیشتری داره؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-167467dd", "query": "حبوبات و غلات ارگانیک ارزون می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-169c1b81", "query": "این دوتا سرخ کن بدون روغن رو از نظر مصرف برق و کیفیت غذا مقایسه کن", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-19288b62", "query": "یه شعله‌افکن می‌خوام که نظرات خریدارهاش عالی باشه", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-1c29c8be", "query": "وسایل شوخی و سرگرمی می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-1ccaaebf", "query": "نوشیدنی ارگانیک می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-1cd7c4dd", "query": "اولین انسان روی ماه چه کسی بود؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-1ea35011", "query": "این دوتا یخچال رو از نظر مصرف انرژی و فضای داخلی بررسی میکنی؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-22483092", "query": "سایزبندیش چطوره؟ چه سایزی بگیرم؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-23cb859c", "query": "شامپو بچه می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-264339f9", "query": "سایزش برای پای ۴۵ به بالا هم جور میشه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-26bd20d6", "query": "هوای فردا تهران چطوره", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-2d0a3556", "query": "پاک‌کن و غلط‌گیر می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-2dc73597", "query": "این دوتا تلویزیون از نظر کیفیت تصویر و رنگ چه فرقی دارن؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-30b8149b", "query": "کد تخفیف برای خرید اول داری؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-33516d9e", "query": "شیائومی ردمی نوت ۱۳ با پوکو ایکس ۶ کدوم واسه بازی بهتره", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-3405e77e", "query": "یه کیف مردونه می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-341eac86", "query": "تو اتاق بسته که روشنش کنم خطر مسمومیت با گاز نداره؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-364d12b5", "query": "راحت روشن میشه یا دیر آتیش میگیره؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-373ecc0e", "query": "دود و بو داره؟ تو تراس یا فضای بسته میشه روشنش کرد؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "test"}
+{"id": "route-3753953c", "query": "پاک‌کننده‌ی آرایش صورت می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-38ca75ca", "query": "چه سهمی از خریدارای کفش ورزشی محصولاتشون رو به بقیه پیشنهاد نمیدن؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-39a5e250", "query": "نوشیدنی ارگانیک ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-3a7025a5", "query": "کدوم یکی از این دو تا تبلت برای درس خوندن و فیلم دیدن مناسب تره؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-3af3e450", "query": "چند ماه میشه نگهش داشت بدون اینکه عطرش بره؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "test"}
+{"id": "route-3e3d6f4f", "query": "پرفروش ترین برندای گوشی تو سه ماه اخیر کدوما بودن", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-405e7bd0", "query": "اینا فرقشون چیه اخه قیمتاشون خیلی فاصله داره", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-40ec87e4", "query": "بین این دوتا گوشی کدومش ارزش خرید بیشتری داره؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-41331ccf", "query": "فروشگاه فردا هم ارسال داره یا تعطیله؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-427fadae", "query": "دنبال وسایل و ابزار هنرهای تجسمی‌ام که نظر خریدارا درباره‌شون خوب باشه", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-4293f6c6", "query": "واقعاً روی پوست تاثیر داره یا فقط تبلیغه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-43ed2d98", "query": "این جورابا دوام دارن یا زود سوراخ میشن؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-45cdc4f0", "query": "کدوم یکی از این دو تا جاروبرقی مکشش بهتره و کمتر خراب میشه", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-48c50445", "query": "ماسک مو یا محصول مراقبت از مو ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-4a11a9d9", "query": "کاغذ ارزون می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-4bde5ac6", "query": "پوشک بچه‌ی ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-4c634d81", "query": "بین این دو مدل ماشین لباسشویی کدومش کم صداتر و بادوام تره؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-4d0b2b4f", "query": "پول از حسابم کم شده ولی سفارش ثبت نشده!!", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-4d6c4615", "query": "این دوتا گوشی چه فرقی با هم دارن", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-50240722", "query": "با یک بار کشیدن موها رو کامل صاف میکنه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-52612755", "query": "یه دستمال سر و گردن ارزون می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-528b3093", "query": "یه چمدان می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-5410e457", "query": "ممنون بابت راهنماییت خیلی کمکم کردی", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-5552ae75", "query": "کدوم برندهای تلویزیون تو سه سال اخیر بیشترین افت رضایت مشتری رو داشتن؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-5692dbcc", "query": "یه خودکار یا روان‌نویس ارزون می‌خوام که خریدارهاش ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-56a5b695", "query": "باتریش چقدر دوام میاره؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "test"}
+{"id": "route-575e4222", "query": "یه تشک بازی یا پارک بازی یا تشک بادی می‌خوام که خریدارها ازش خیلی راضی بودن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-57eb03b7", "query": "ساعت زنانه یا مردانه می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-5b09ac7e", "query": "دستمال سر و گردن می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-5c2c7cca", "query": "دمت گرم مرسی از کمکت", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-5d5c87a0", "query": "یه لوسیون یا روغن بدن می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-5f91d636", "query": "بین این دو مدل هدفون کدوم کیفیت صدای بهتری داره و نویز رو بهتر حذف میکنه", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-60fec940", "query": "چند درصد خریدارای لپتاپ از خریدشون ناراضی هستن؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-61bcc78e", "query": "این دو تا صندلی اداری رو مقایسه کن ببین کدومش برای نشستن طولانی راحت تره", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-62ab7578", "query": "با ایکس‌باکس ۳۶۰ هم وصل میشه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "split", "split": "test"}
+{"id": "route-65418966", "query": "درصد الکلش چقدره و واقعاً ضدعفونی میکنه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "test"}
+{"id": "route-67c7479f", "query": "ابزار و ملزومات هنرهای تجسمی می‌خوام که نظرات خریدارها عالی باشه", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-6d26db53", "query": "آجیل و خشکبار سنتی می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-6d8584e0", "query": "گارانتی داره؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "split", "split": "test"}
+{"id": "route-6e0f9ec1", "query": "هدفون سونی WH-1000XM5 بهتره یا بوز QC اولترا از نظر حذف نویز", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-6e76762e", "query": "عرقیات و گلاب محلی می‌خوام که خریدارا ازش راضی بوده باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-704496ce", "query": "کدومشون ارزونتره و ایا اون یکی ارزش پول اضافه رو داره؟", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-70f9aaf7", "query": "برای تابستون مناسبه؟ پا عرق نمیکنه و بو نمیگیره؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "test"}
+{"id": "route-71ba1afa", "query": "غلات و حبوبات ارگانیک ارزون می‌خوام که خریدارهاش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-73eb57da", "query": "ادویه و چاشنی ارگانیک ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-760b779f", "query": "دنبال یه لباس زیر زنانه‌ی ارزونم که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-77c8ffb6", "query": "کدوم یخچال کم مصرف تره", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-7a823279", "query": "این دو مدل کفش برای پیاده روی طولانی کدوم راحت ترن؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-7a85eb67", "query": "بین این دو تا اسپرسوساز کدوم قهوه بهتری درست میکنه و تمیز کردنش راحت تره؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-7bfcce60", "query": "صدای کدوم ماشین لباسشویی کمتره؟", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-7c10a688", "query": "اگه محصولی که گرفتم رو دوست نداشتم چجوری مرجوعش کنم؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-7c69323e", "query": "این زعفران اصله یا تقلبی؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-7f080f43", "query": "تو رباتی یا آدم واقعی", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-81046176", "query": "این کتاب برای چه سنی مناسبه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-8116ca29", "query": "یه لاک ناخن ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-81c84743", "query": "جنس کدوم پتو نرم تره", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-83c8da7b", "query": "کیفیت ساخت این دوتا لپتاپ کدومش بهتره", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-84906e48", "query": "برای ضدعفونی زخم یا پوست آسیب‌دیده هم میشه ازش استفاده کرد؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-849de385", "query": "رنگ مو ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-8536593f", "query": "تو دسته گوشی موبایل کدوم برندها کمترین میزان رضایت مشتری رو دارن؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-8719a425", "query": "یه مداد می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-89d0e8ab", "query": "حبوبات و غلات ارگانیک می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-8c299295", "query": "یه آمار بده ببینم از پارسال تا الان نارضایتی از لپتاپا بیشتر شده یا کمتر", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-8c3cb86d", "query": "ماسک مو و محصولات مراقبت از مو می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-8c9fb2ad", "query": "این ضدعفونی‌کننده اصله یا تقلبی میفرستن؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-8ce9cb40", "query": "سفارشم کجاست", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-8fcb0e31", "query": "تو دسته لوازم آشپزخونه بیشترین مرجوعی مال کدوم برنده", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-90509645", "query": "کیف و کوله‌ی سفری می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-91431084", "query": "چرا آسمون آبیه؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-91a30c86", "query": "کدوم یکی از این دو تا پاوربانک سریع تر گوشی رو شارژ میکنه؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-936dab96", "query": "ضد آب هست؟ زیر بارون خراب نمیشه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-94a58bc1", "query": "اسباب‌بازی نقش‌آفرینی می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-9794e5c0", "query": "اسباب‌بازی نقش‌آفرینی می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-99b60595", "query": "زیورآلات مردونه‌ی ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-99de4fde", "query": "آمار رضایت مشتریا از برندهای مختلف هدفون رو داری؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-9a579e6a", "query": "پایتخت استرالیا کجاست؟", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-9bc01fde", "query": "بین آیفون ۱۵ و گلکسی اس ۲۴ دوربین کدوم بهتره؟", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-9be9a3a8", "query": "سلام خوبی؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-9c9ebcbc", "query": "سلام وقت بخیر سفارشم الان کجاست؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-9e352b17", "query": "کاندوم ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-a19bb564", "query": "جوراب یا ساق زنانه‌ی ارزون می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-a34d8ab9", "query": "کدوم برندای جاروبرقی کمترین رضایت مشتری رو دارن؟", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-a41fc3bb", "query": "یه دمپایی زنونه می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-a42a1cd5", "query": "دمپایی زنونه‌ی ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-a523001b", "query": "ساعت زنانه یا مردانه می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-a6355d5c", "query": "بچه خودش میتونه بخونه یا باید والدین و مربی باهاش کار کنن؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-a782de8c", "query": "قطعاتش چوبیه یا مقوایی؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-a83f6441", "query": "برای استفاده روزمره کدوم هندزفری بهتره باتریشونم برام مهمه", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-aaedd2ae", "query": "برای سفر اجاق و ظرف می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-ab155c18", "query": "دنبال اسباب‌بازی‌های تفنگ و مبارزه‌ام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-ab244d2b", "query": "بین دوربین کانن EOS R50 و سونی ZV-E10 کدوم برای تولید محتوا بهتره؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-ae30de54", "query": "غلات و حبوبات ارگانیک می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-af42b6b6", "query": "رنگ نقاشی و ملزومات نقاشی می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-b0a2898f", "query": "یه خمیر دندان می‌خوام که مشتریاش ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-b113b253", "query": "عرق گیاهی و گلاب محلی می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-b13429b8", "query": "چرا آسمون آبیه", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-b57b1251", "query": "برای سفر یه کوله یا کیف ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-b6de845c", "query": "این دو تا تشک رو از نظر راحتی و دوام مقایسه کن کدومش ارزش خرید داره؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-be8ce612", "query": "سلام خوبی", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-bf49f4e3", "query": "این ماسک شب اصله یا تقلبی؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "test"}
+{"id": "route-bfe6271f", "query": "میشه ادرس سفارشمو عوض کنم", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-c105fd86", "query": "از نظر جنس و دوخت کدوم یکی از این دو تا کوله پشتی بهتره؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-c14f2c19", "query": "اسباب‌بازی تفنگ و مبارزه می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-c1ee69df", "query": "چند درصد خریدارا خرید مودم رو پیشنهاد نمیکنن", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-c234e522", "query": "تفوت این دوتا مانیتور تو چیه", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-c69d164d", "query": "بین برندهای لوازم خانگی کدومشون بیشترین شکایت رو ثبت کردن؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-c846893b", "query": "برای سفر تجهیزات اسکان می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-c9259ecd", "query": "میانگین امتیاز کل هدفونای بلوتوثی چنده؟", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-cdcaa393", "query": "طول سیمش چقدره؟ کوتاه نیست؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "split", "split": "test"}
+{"id": "route-ceca4a58", "query": "یه جامدادی ارزون می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-d17c8b8f", "query": "بعد از شستن رنگش نمیره؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "test"}
+{"id": "route-d383d99d", "query": "سلام من بین این دوتا ساعت هوشمند موندم، بیشتر واسه ورزش میخوام و اینکه هر روز مجبور نشم شارژش کنم برام مهمه، کدومو بردارم؟", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-d40d5421", "query": "برای هدیه دادن مناسبه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "test"}
+{"id": "route-d501bf59", "query": "دستمال مرطوب بچه می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-d65d2542", "query": "بین این دو تا ساعت هوشمند کدوم امکانات بیشتری داره؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-d7893198", "query": "لباس زیر زنانه‌ی ارزون می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-d944dc47", "query": "یه دفتر ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-d9e87c40", "query": "چطوری میتونم سفارشم رو لغو کنم؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-da7782e9", "query": "به نظرت کدوم جاروبرقی ارزش خرید بیشتری داره", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-daa78652", "query": "این دوتا قهوه ساز کدوم تمیز کردنش راحتره", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-dab62683", "query": "نورش چقدره؟ تا چند متر جلو رو روشن میکنه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-db179a2e", "query": "دوام داره یا زود خراب میشه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "test"}
+{"id": "route-dcf3a501", "query": "پوشک بچه‌ی ارزون می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-dde04496", "query": "کی میرسه دستم؟ سه روزه منتظرم", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-e06cacf6", "query": "باتری کدوم یکی بیشتر نگه میداره؟", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-e078cee4", "query": "یه کاندوم ارزون می‌خوام که خریدارهاش ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-e26675f9", "query": "با پلی‌استیشن ۳ هم کار میکنه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "split", "split": "test"}
+{"id": "route-e3dde2f4", "query": "وزنش واقعاً یک مثقاله؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "test"}
+{"id": "route-e719d77a", "query": "کدوم کوله جادارتره", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-e79fe927", "query": "میشه آدرس شعبه حضوری رو برام بفرستی؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-e84f3d1c", "query": "برای میز کارم لوازم اداری رومیزی می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-e864de1a", "query": "میشه بگی سفارشم کی به دستم میرسه؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-e94d5b37", "query": "از این دوتا کفش کدومش دیرتر خراب میشه؟", "intent": "compare", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-e9770822", "query": "ادویه و چاشنی ارگانیک می‌خوام که نظرات خریدارهاش عالی باشه", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-ea1d4a4b", "query": "کد تخفیف دارین", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
+{"id": "route-eadbde77", "query": "اگه با روان‌نویس روش بنویسم جوهر به صفحه‌ی پشتی نمیزنه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "unanimous", "split": "dev"}
+{"id": "route-ec4a1cc9", "query": "این دو تا لپتاپ رو از نظر سرعت و کیفیت ساخت مقایسه میکنی؟", "intent": "compare", "source": "generated_chatgpt", "annotators": "unanimous", "split": "test"}
+{"id": "route-ec83b87c", "query": "پول سفارشم هنوز برنگشته میشه پیگیری کنی؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-ee685daf", "query": "میخوام جنسی که خریدم رو پس بدم چیکار باید بکنم", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "test"}
+{"id": "route-eec27852", "query": "یه جوراب مردونه می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-eeea1d03", "query": "یه چسب می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-ef7ac73a", "query": "یه ماسک صورت یا بدن می‌خوام که خریدارها ازش خیلی راضی بودن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-f0d4d27d", "query": "کیف یا کوله‌ی سفری ارزون می‌خوام که خریدارها ازش خیلی راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-f18f4224", "query": "زیورآلات زنانه یا مردانه می‌خوام که مشتریا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "dev"}
+{"id": "route-f1e47b3d", "query": "برای چه سنی مناسبه؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "split", "split": "test"}
+{"id": "route-f72a492b", "query": "پایتخت کشور ژاپن کجاست؟", "intent": "unsupported", "source": "generated_chatgpt", "annotators": "unanimous", "split": "dev"}
+{"id": "route-f76847d0", "query": "نوشیدنی ارگانیک ارزون می‌خوام که خریدارهاش خیلی ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-fce030b6", "query": "یه شعله‌افکن ارزون می‌خوام که خریدارا ازش راضی باشن", "intent": "search", "source": "golden_search", "annotators": "unanimous", "split": "test"}
+{"id": "route-fd964382", "query": "جلدش سخته یا شومیز؟", "intent": "review_qa", "source": "golden_review_qa", "annotators": "split", "split": "test"}
+{"id": "route-fe741076", "query": "جام جهانی ۲۰۲۲ رو کی برد", "intent": "unsupported", "source": "generated_claude", "annotators": "unanimous", "split": "dev"}
