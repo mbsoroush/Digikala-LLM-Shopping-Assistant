@@ -178,7 +178,8 @@ def select_hard(items: Sequence[dict[str, Any]], split: str) -> list[dict[str, A
 
 def build_client(model: str, base_url: str, ledger: Ledger, task: str) -> LLMClient:
     schema = ExtractedFilters.model_json_schema()
-    inner = OllamaClient(model, base_url=base_url, response_schema=schema)
+    think = False if model.startswith("gemma4") else None
+    inner = OllamaClient(model, base_url=base_url, response_schema=schema, think=think)
     accounted = AccountingClient(inner, ledger, task=task)
     return RetryingClient(accounted, max_attempts=3, base_delay=1.0)
 
