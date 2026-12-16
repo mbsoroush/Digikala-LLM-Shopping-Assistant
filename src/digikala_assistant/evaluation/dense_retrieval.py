@@ -18,7 +18,6 @@ from pathlib import Path
 from typing import Any
 
 import duckdb
-import numpy as np
 import typer
 
 from digikala_assistant.evaluation.review_qa_import import review_qa_splits
@@ -26,6 +25,7 @@ from digikala_assistant.evaluation.review_retrieval import ranked_comments, scor
 from digikala_assistant.evaluation.schema import GoldenItem, load_items
 from digikala_assistant.evaluation.stats import bootstrap_ci, paired_bootstrap_diff
 from digikala_assistant.retrieval.dense import Embedder, build_embedder
+from digikala_assistant.retrieval.hybrid import dense_ranking, rrf
 from digikala_assistant.retrieval.reviews import FIELDS, Chunk, build_index, chunks_from_rows
 
 app = typer.Typer(add_completion=False)
@@ -39,33 +39,6 @@ def auc_score(positives: Sequence[float], negatives: Sequence[float]) -> float:
         return float("nan")
     wins = sum((p > n) + 0.5 * (p == n) for p in positives for n in negatives)
     return wins / (len(positives) * len(negatives))
-
-
-def rrf(rankings: Sequence[Sequence[int]], k: int = 60) -> list[int]:
-    """Reciprocal rank fusion; ties are broken by item id."""
-    scores: dict[int, float] = defaultdict(float)
-    for ranking in rankings:
-        for position, item in enumerate(ranking, start=1):
-            scores[item] += 1.0 / (k + position)
-    return [item for item, _ in sorted(scores.items(), key=lambda pair: (-pair[1], pair[0]))]
-
-
-def dense_ranking(
-    matrix: np.ndarray, chunks: Sequence[Chunk], vector: np.ndarray, top_k: int
-) -> tuple[list[int], float]:
-    """Comment ids ranked by their best chunk's cosine similarity, plus the top similarity."""
-    if len(chunks) == 0:
-        return [], float("-inf")
-    similarity = matrix @ vector
-    order = np.argsort(-similarity, kind="stable")
-    ranked: list[int] = []
-    for index in order:
-        comment_id = chunks[index].comment_id
-        if comment_id not in ranked:
-            ranked.append(comment_id)
-        if len(ranked) == top_k:
-            break
-    return ranked, float(similarity[order[0]])
 
 
 def dense_runs(

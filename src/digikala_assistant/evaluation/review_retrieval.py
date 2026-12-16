@@ -24,6 +24,7 @@ from digikala_assistant.evaluation.stats import (
     paired_bootstrap_diff,
     per_query_scores,
 )
+from digikala_assistant.retrieval.hybrid import ranked_comments
 from digikala_assistant.retrieval.reviews import FIELDS, ReviewIndex, chunks_from_rows
 
 app = typer.Typer(add_completion=False)
@@ -47,17 +48,6 @@ CONFIGS = (
     Config("stop_df_0.05", 0.05, 0.0),
     Config("stop_df_0.15", 0.15, 0.0),
 )
-
-
-def ranked_comments(
-    index: ReviewIndex, product_id: int, query: str, min_coverage: float, top_k: int
-) -> list[int]:
-    hits = index.search_product(product_id, query, top_k * 3, min_coverage)
-    seen: list[int] = []
-    for chunk, _ in hits:
-        if chunk.comment_id not in seen:
-            seen.append(chunk.comment_id)
-    return seen[:top_k]
 
 
 def run_config(
