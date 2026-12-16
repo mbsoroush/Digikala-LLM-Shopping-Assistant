@@ -196,5 +196,6 @@ def build_generation_client(model: str, base_url: str, ledger: Ledger, task: str
         response_schema=RESPONSE_SCHEMA,
         num_ctx=4096,
         timeout=180.0,
+        think=False if model.startswith("gemma4") else None,
     )
     return RetryingClient(AccountingClient(inner, ledger, task=task), max_attempts=3)

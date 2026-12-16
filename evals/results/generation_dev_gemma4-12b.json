@@ -1,0 +1,34 @@
+{
+  "embedder": "bge-m3",
+  "k": 5,
+  "model": "gemma4:12b",
+  "modes": {
+    "hybrid": {
+      "scores": {
+        "abstained_answerable": 0,
+        "abstained_unanswerable": 6,
+        "answerable": 12,
+        "answered": 12,
+        "citation_precision": 0.9565217391304348,
+        "cited": 46,
+        "cited_direct": 37,
+        "cited_relevant": 44,
+        "format_ok": 18,
+        "invalid_ids": 0,
+        "n": 18,
+        "parsed": 18,
+        "unanswerable": 6
+      },
+      "timing": {
+        "errors": 0,
+        "latency_p50_s": 5.1128,
+        "latency_p95_s": 24.9745,
+        "mean_input_tokens": 740.2222222222222,
+        "mean_output_tokens": 81.22222222222223,
+        "requests": 18
+      }
+    }
+  },
+  "prompt": "review_qa_v1",
+  "split": "dev"
+}

@@ -26,5 +26,10 @@ supported on dev. The differences from gemma3:4b are not significant at this sam
 
 ## Limits
 Annotators are LLMs. The unit is a claim, not a whole answer. Dev only, 18 questions. The
-test split is untouched. Whether gemma4:12b runs acceptably on the 16 GB development machine
-is not checked yet.
+test split is untouched.
+
+## Local check (2026-12-16)
+gemma4:12b runs on the 16 GB development laptop with Ollama, fully on the GPU (9.1 GB loaded),
+thinking off. Dev run, prompt v1: 12/12 answered, 6/6 abstained, 46 citations (44 relevant,
+37 direct), median latency 5.1 s per answer against about 2 s for gemma3:4b. Free system
+memory was 14% afterwards, so other heavy applications should be closed during demos.
