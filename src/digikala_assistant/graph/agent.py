@@ -7,8 +7,8 @@ outside, so the graph can be tested without a model or data.
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from dataclasses import dataclass
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
 from typing import Any, Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -24,6 +24,7 @@ CLARIFY_QA = "برای پاسخ به این سؤال، یک محصول را ان
 CLARIFY_COMPARE = "برای مقایسه، دو محصول را انتخاب کنید."
 UNSUPPORTED = "این درخواست در حال حاضر پشتیبانی نمی‌شود."
 NO_ANSWER = "پاسخی تولید نشد."
+ASPECT_HINT = "برای مقایسه، یک جنبه مشخص بپرسید، مثلاً کیفیت، دوام یا باتری."
 SIDE_LABELS = ("محصول اول", "محصول دوم")
 DROPPED_TEXT = {"satisfaction": "رضایت خریداران", "cheap": "قیمت پایین"}
 SEARCH_MESSAGES = {
@@ -47,13 +48,20 @@ class AgentTools:
     answer: Callable[[str, int], Generation]
     compare: Callable[[str, tuple[int, int]], Comparison]
     search: Callable[[str], SearchResult]
+    titles: Mapping[int, str] = field(default_factory=dict)
 
 
-def render_search(result: SearchResult) -> str:
+def _product_label(product_id: int, titles: Mapping[int, str]) -> str:
+    title = titles.get(product_id)
+    return f"{product_id}: {title}" if title else str(product_id)
+
+
+def render_search(result: SearchResult, titles: Mapping[int, str] | None = None) -> str:
     if result.status not in ("ok", "relaxed"):
         return SEARCH_MESSAGES[result.status]
     lines = [f"{result.n_matches} محصول پیدا شد. بهترین‌ها:"]
-    lines += [str(product_id) for product_id in result.product_ids]
+    names = titles or {}
+    lines += [_product_label(product_id, names) for product_id in result.product_ids]
     if result.dropped:
         dropped = "، ".join(DROPPED_TEXT[name] for name in result.dropped)
         lines.append(f"شرط‌های حذف‌شده: {dropped}")
@@ -83,11 +91,14 @@ def build_graph(tools: AgentTools):
     def compare(state: AgentState) -> AgentState:
         first, second = state["product_ids"]
         comparison = tools.compare(state["query"], (first, second))
-        return {"reply": render_comparison(comparison, SIDE_LABELS), "detail": comparison}
+        reply = render_comparison(comparison, SIDE_LABELS)
+        if comparison.status == "both_abstained":
+            reply += "\n" + ASPECT_HINT
+        return {"reply": reply, "detail": comparison}
 
     def search(state: AgentState) -> AgentState:
         result = tools.search(state["query"])
-        return {"reply": render_search(result), "detail": result}
+        return {"reply": render_search(result, tools.titles), "detail": result}
 
     def clarify(state: AgentState) -> AgentState:
         return {"reply": CLARIFY_QA if state["intent"] == "review_qa" else CLARIFY_COMPARE}

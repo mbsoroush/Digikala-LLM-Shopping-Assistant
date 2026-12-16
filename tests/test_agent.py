@@ -1,6 +1,7 @@
 from digikala_assistant.generation.compare import Comparison, Side
 from digikala_assistant.generation.grounded import Generation, verify
 from digikala_assistant.graph.agent import (
+    ASPECT_HINT,
     CLARIFY_COMPARE,
     CLARIFY_QA,
     UNSUPPORTED,
@@ -69,3 +70,17 @@ def test_search_does_not_need_selected_products():
 def test_unsupported_intent_calls_no_tool():
     state, calls = _run("unsupported", [1, 2])
     assert calls == [] and state["reply"] == UNSUPPORTED
+
+
+def test_comparison_where_both_sides_abstain_asks_for_an_aspect():
+    answer, verdict = verify('{"abstain": true, "claims": []}', 0)
+    generation = Generation("", answer, verdict, (), 0.0, 0, 0)
+
+    def compare(question, ids):
+        sides = (Side(ids[0], generation, 0.0), Side(ids[1], generation, 0.0))
+        return Comparison(question, sides)
+
+    nothing = SearchResult("no_match", None, None, ())
+    tools = AgentTools(lambda query: "compare", lambda q, p: generation, compare, lambda q: nothing)
+    state = build_graph(tools).invoke({"query": "q", "product_ids": [1, 2]})
+    assert ASPECT_HINT in state["reply"]
