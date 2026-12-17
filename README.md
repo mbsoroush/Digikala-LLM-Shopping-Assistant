@@ -114,4 +114,4 @@ The raw data and derived Parquet files are not stored in the repository. The dow
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
