@@ -50,6 +50,10 @@ class AnalyticsFlow:
             return AnalyticsAnswer(NOT_COMPUTABLE, request)
         ranked = self._categories.rank(request.category, 1) if request.category else []
         if not ranked:
-            return AnalyticsAnswer(MESSAGES["unknown_category"], request)
+            if request.category:
+                reply = f"دسته «{request.category}» پیدا نشد."
+            else:
+                reply = MESSAGES["unknown_category"]
+            return AnalyticsAnswer(reply, request)
         result = self._analytics.run(request.kind, ranked[0])
         return AnalyticsAnswer(render_analytics(result, self._titles), request, result)

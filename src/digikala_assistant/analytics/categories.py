@@ -85,6 +85,8 @@ def _label(product_id: int, titles: Mapping[int, str]) -> str:
 def render_analytics(result: AnalyticsResult, titles: Mapping[int, str] | None = None) -> str:
     if result.status == "ambiguous":
         return MESSAGES["ambiguous"] + "، ".join(result.verticals)
+    if result.status == "no_data":
+        return f"برای دسته {result.category} داده کافی وجود ندارد."
     if result.status != "ok":
         return MESSAGES[result.status]
     data, name = result.data, result.category

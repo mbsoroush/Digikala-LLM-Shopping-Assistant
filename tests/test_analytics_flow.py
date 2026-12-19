@@ -41,3 +41,8 @@ def test_failed_extraction_and_unknown_category():
     assert _flow(None).answer("q").reply == FAILED
     unknown = _flow(AnalyticsRequest(kind="top_brands", category="Z")).answer("q")
     assert unknown.result is None and unknown.reply != FAILED
+
+
+def test_unknown_category_reply_repeats_what_was_asked_for():
+    answer = _flow(AnalyticsRequest(kind="top_brands", category="Z")).answer("q")
+    assert "Z" in answer.reply

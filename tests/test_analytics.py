@@ -63,3 +63,8 @@ def test_unknown_category_and_unknown_kind():
     assert analytics.run("top_brands", "Z").status == "unknown_category"
     with pytest.raises(ValueError):
         analytics.run("average_rating", "X")
+
+
+def test_no_data_reply_names_the_category_so_a_wrong_pick_is_visible():
+    result = CategoryAnalytics(BRANDS[:4]).run("top_brands", "X")
+    assert result.status == "no_data" and "X" in render_analytics(result)
