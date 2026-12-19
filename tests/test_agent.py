@@ -1,3 +1,4 @@
+from digikala_assistant.analytics.flow import AnalyticsAnswer
 from digikala_assistant.generation.compare import Comparison, Side
 from digikala_assistant.generation.grounded import Generation, verify
 from digikala_assistant.graph.agent import (
@@ -84,3 +85,35 @@ def test_comparison_where_both_sides_abstain_asks_for_an_aspect():
     tools = AgentTools(lambda query: "compare", lambda q, p: generation, compare, lambda q: nothing)
     state = build_graph(tools).invoke({"query": "q", "product_ids": [1, 2]})
     assert ASPECT_HINT in state["reply"]
+
+
+def test_analytics_intent_runs_the_analytics_tool_and_needs_no_product():
+    calls = []
+
+    def analytics(query):
+        calls.append(query)
+        return AnalyticsAnswer("analytics reply")
+
+    nothing = SearchResult("no_match", None, None, ())
+    generation = _generation(1)
+    tools = AgentTools(
+        lambda query: "analytics",
+        lambda q, p: generation,
+        lambda q, ids: None,
+        lambda q: nothing,
+        analytics=analytics,
+    )
+    state = build_graph(tools).invoke({"query": "q", "product_ids": []})
+    assert calls == ["q"] and state["reply"] == "analytics reply"
+
+
+def test_analytics_intent_without_a_tool_is_unsupported():
+    nothing = SearchResult("no_match", None, None, ())
+    tools = AgentTools(
+        lambda query: "analytics",
+        lambda q, p: None,
+        lambda q, ids: None,
+        lambda q: nothing,
+    )
+    state = build_graph(tools).invoke({"query": "q", "product_ids": []})
+    assert state["reply"] == UNSUPPORTED

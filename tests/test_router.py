@@ -27,3 +27,8 @@ def test_messages_end_with_the_query_after_balanced_examples():
     messages = router_messages("سلام")
     assert messages[0].role == "system" and messages[-1].content == "سلام"
     assert len(messages) % 2 == 0
+
+
+def test_analytics_is_a_valid_intent():
+    client = FakeClient([_reply('{"intent": "analytics"}')])
+    assert classify_intent(client, "q") == "analytics"

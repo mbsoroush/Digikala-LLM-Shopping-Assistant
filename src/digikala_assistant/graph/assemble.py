@@ -9,6 +9,9 @@ from typing import Any
 
 import duckdb
 
+from digikala_assistant.analytics.categories import CategoryAnalytics
+from digikala_assistant.analytics.extract import build_analytics_client, make_extractor
+from digikala_assistant.analytics.flow import AnalyticsFlow
 from digikala_assistant.evaluation.candidates import load_stats
 from digikala_assistant.evaluation.extraction import CategoryIndex
 from digikala_assistant.evaluation.extraction_llm import (
@@ -73,6 +76,10 @@ def build_assistant(
         ).fetchall()
     )
 
+    analytics_client = build_analytics_client(model, base_url, ledger)
+    analytics_extract = make_extractor(analytics_client, plain.rank, 10)
+    flow = AnalyticsFlow(CategoryAnalytics(stats), analytics_extract, categories, titles)
+
     def answer(question: str, product_id: int):
         return answer_review_question(qa_client, retriever, prompt, question, product_id)
 
@@ -85,5 +92,6 @@ def build_assistant(
         compare=compare,
         search=searcher.search,
         titles=titles,
+        analytics=flow.answer,
     )
     return Assistant(build_graph(tools), titles, ledger)

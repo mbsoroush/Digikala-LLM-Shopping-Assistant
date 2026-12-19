@@ -13,12 +13,13 @@ from typing import Any, Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+from digikala_assistant.analytics.flow import AnalyticsAnswer
 from digikala_assistant.generation.compare import Comparison, render_comparison
 from digikala_assistant.generation.grounded import Generation, render_answer
 from digikala_assistant.search.product_search import SearchResult
 
-Intent = Literal["review_qa", "compare", "search", "unsupported"]
-INTENTS = ("review_qa", "compare", "search", "unsupported")
+Intent = Literal["review_qa", "compare", "search", "analytics", "unsupported"]
+INTENTS = ("review_qa", "compare", "search", "analytics", "unsupported")
 
 CLARIFY_QA = "برای پاسخ به این سؤال، یک محصول را انتخاب کنید."
 CLARIFY_COMPARE = "برای مقایسه، دو محصول را انتخاب کنید."
@@ -49,6 +50,7 @@ class AgentTools:
     compare: Callable[[str, tuple[int, int]], Comparison]
     search: Callable[[str], SearchResult]
     titles: Mapping[int, str] = field(default_factory=dict)
+    analytics: Callable[[str], AnalyticsAnswer] | None = None
 
 
 def _product_label(product_id: int, titles: Mapping[int, str]) -> str:
@@ -75,7 +77,9 @@ def next_step(state: AgentState) -> str:
         return "review_qa" if count == 1 else "clarify"
     if intent == "compare":
         return "compare" if count == 2 else "clarify"
-    return "search" if intent == "search" else "unsupported"
+    if intent == "search":
+        return "search"
+    return "analytics" if intent == "analytics" else "unsupported"
 
 
 def build_graph(tools: AgentTools):
@@ -100,6 +104,12 @@ def build_graph(tools: AgentTools):
         result = tools.search(state["query"])
         return {"reply": render_search(result, tools.titles), "detail": result}
 
+    def analytics(state: AgentState) -> AgentState:
+        if tools.analytics is None:
+            return {"reply": UNSUPPORTED}
+        answer = tools.analytics(state["query"])
+        return {"reply": answer.reply, "detail": answer}
+
     def clarify(state: AgentState) -> AgentState:
         return {"reply": CLARIFY_QA if state["intent"] == "review_qa" else CLARIFY_COMPARE}
 
@@ -107,8 +117,8 @@ def build_graph(tools: AgentTools):
         return {"reply": UNSUPPORTED}
 
     builder = StateGraph(AgentState)
-    destinations = ["review_qa", "compare", "search", "clarify", "unsupported"]
-    nodes = (review_qa, compare, search, clarify, unsupported)
+    destinations = ["review_qa", "compare", "search", "analytics", "clarify", "unsupported"]
+    nodes = (review_qa, compare, search, analytics, clarify, unsupported)
     builder.add_node("classify", classify)
     for node in nodes:
         builder.add_node(node.__name__, node)

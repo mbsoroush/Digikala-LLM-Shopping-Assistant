@@ -12,8 +12,8 @@ from pathlib import Path
 
 import typer
 
-from digikala_assistant.evaluation.routing_labels import INTENTS
 from digikala_assistant.evaluation.stats import bootstrap_ci
+from digikala_assistant.graph.agent import INTENTS
 from digikala_assistant.graph.router import EXAMPLES, build_router_client, classify_intent
 from digikala_assistant.llm.ledger import Ledger
 
@@ -22,8 +22,10 @@ app = typer.Typer(add_completion=False)
 COMPARE_MARKERS = ("کدوم بهتر", "کدومشون", "فرقشون", "مقایسه", "بهتره")
 SERVICE_MARKERS = ("سفارش", "ارسال", "تخفیف", "مرجوع", "سلام", "ممنون", "مرسی")
 SEARCH_MARKERS = ("می‌خوام", "میخوام", "پیشنهاد", "دنبال")
+ANALYTICS_MARKERS = ("برند", "درصد", "میانگین", "آمار", "رضایت مشتری")
 RULES = (
     (COMPARE_MARKERS, "compare"),
+    (ANALYTICS_MARKERS, "analytics"),
     (SERVICE_MARKERS, "unsupported"),
     (SEARCH_MARKERS, "search"),
 )
@@ -47,7 +49,7 @@ def accuracy(rows: list[dict], predicted: list[str | None], unanimous_only: bool
 
 @app.command()
 def main(
-    routing: Path = Path("evals/golden/routing/routing.jsonl"),
+    routing: Path = Path("evals/golden/routing/routing_v2.jsonl"),
     model: str = "gemma4:12b",
     split: str = "dev",
     base_url: str = "http://localhost:11434",
@@ -96,7 +98,7 @@ def main(
     typer.echo(f"latency p50 {stats.get('latency_p50_s')} s, errors {stats.get('errors')}")
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = f"routing_{split}_{model.replace(':', '-')}"
+    stem = f"routing_5intents_{split}_{model.replace(':', '-')}"
     (out_dir / f"{stem}.json").write_text(
         json.dumps({"model": model, "split": split, "n": len(rows), "systems": summary}, indent=2)
         + "\n",

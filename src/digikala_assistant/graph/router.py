@@ -1,4 +1,4 @@
-"""LLM intent router: one of four intents from the message text alone.
+"""LLM intent router: one of five intents from the message text alone.
 
 A failed call or an unknown label gives None, so evaluation can count failures. The agent
 wrapper maps None to "unsupported", the safe fallback that never runs a flow.
@@ -30,9 +30,13 @@ SYSTEM = (
     "- compare: asks which of TWO products is better, or how they differ.\n"
     "- search: wants the assistant to find or recommend products of some kind, for example "
     "by price or buyer satisfaction, without asking about one specific product.\n"
-    "- unsupported: anything else: statistics over many products or brands, order, delivery, "
-    "discount code or return requests, greetings, thanks, and questions unrelated to "
-    "shopping.\n"
+    "- analytics: statistics about buyer satisfaction, recommendations or ratings across a "
+    "whole product category or its brands, for example which brands buyers like most or "
+    "least, what share of buyers do not recommend a category, or the average rating of a "
+    "category.\n"
+    "- unsupported: anything else: sales figures, returns, complaints, changes over time "
+    "(even about satisfaction), order, delivery, discount code or return requests, "
+    "greetings, thanks, and questions unrelated to shopping.\n"
     "Judge the meaning of the whole message."
 )
 EXAMPLES = (
@@ -42,8 +46,10 @@ EXAMPLES = (
     ("فرقشون چیه؟ کدومشون ارزش خرید بیشتری داره", "compare"),
     ("یه هدفون بی‌سیم ارزون می‌خوام که خریدارا ازش راضی باشن", "search"),
     ("دنبال یه کیف پول چرمی خوب هستم", "search"),
+    ("کدوم برندهای دسته لپ‌تاپ بیشترین نارضایتی رو دارن؟", "analytics"),
+    ("میانگین نمره رضایت مردم از ماشین لباسشویی چقدره؟", "analytics"),
     ("سفارشم کی می‌رسه؟ کد رهگیری ندارم", "unsupported"),
-    ("کدوم برندهای دسته لپ‌تاپ بیشترین نارضایتی رو دارن؟", "unsupported"),
+    ("رضایت مشتریا از گوشی‌ها نسبت به پارسال چقدر تغییر کرده؟", "unsupported"),
 )
 
 
