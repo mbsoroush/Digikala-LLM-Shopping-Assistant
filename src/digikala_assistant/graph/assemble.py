@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -28,7 +28,7 @@ from digikala_assistant.graph.router import build_router_client, make_classifier
 from digikala_assistant.llm.ledger import Ledger
 from digikala_assistant.retrieval.dense import build_embedder
 from digikala_assistant.retrieval.hybrid import HybridReviewRetriever
-from digikala_assistant.retrieval.reviews import build_index
+from digikala_assistant.retrieval.reviews import build_index, review_text
 from digikala_assistant.search.product_search import ProductSearcher
 
 PRODUCTS = Path("data/processed/products.parquet")
@@ -41,6 +41,7 @@ class Assistant:
     graph: Any
     titles: Mapping[int, str]
     ledger: Ledger
+    review_texts: Callable[[Sequence[int]], dict[int, str]]
 
     def ask(self, query: str, product_ids: Sequence[int] = ()) -> AgentState:
         return self.graph.invoke({"query": query, "product_ids": list(product_ids)})
@@ -86,6 +87,20 @@ def build_assistant(
     def compare(question: str, product_ids: tuple[int, int]):
         return compare_products(qa_client, retriever, prompt, question, product_ids)
 
+    def review_texts(ids: Sequence[int]) -> dict[int, str]:
+        if not ids:
+            return {}
+        listing = ", ".join(str(int(comment_id)) for comment_id in ids)
+        rows = (
+            con.cursor()
+            .execute(
+                "SELECT comment_id, title, body, advantages, disadvantages "
+                f"FROM read_parquet('{index_sample}') WHERE comment_id IN ({listing})"
+            )
+            .fetchall()
+        )
+        return {cid: " | ".join(review_text(*rest).split("\n")) for cid, *rest in rows}
+
     tools = AgentTools(
         classify=make_classifier(build_router_client(model, base_url, ledger)),
         answer=answer,
@@ -94,4 +109,4 @@ def build_assistant(
         titles=titles,
         analytics=flow.answer,
     )
-    return Assistant(build_graph(tools), titles, ledger)
+    return Assistant(build_graph(tools), titles, ledger, review_texts)
