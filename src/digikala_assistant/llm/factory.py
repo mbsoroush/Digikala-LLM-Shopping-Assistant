@@ -40,5 +40,6 @@ def make_inner_client(
         timeout=timeout,
         thinking_budget=int(budget) if budget not in (None, "") else None,
         thinking_level=os.environ.get("GEMINI_THINKING_LEVEL") or None,
+        min_interval=float(os.environ.get("GEMINI_MIN_INTERVAL_S") or 0),
     )
     return CachedClient(client, Path(os.environ.get("LLM_CACHE_DIR", ".cache/llm")))

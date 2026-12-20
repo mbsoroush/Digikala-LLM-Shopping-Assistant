@@ -62,3 +62,7 @@ class LLMClient(Protocol):
         max_tokens: int = 1024,
         json_mode: bool = False,
     ) -> LLMResponse: ...
+
+
+# Errors that must stop an evaluation run instead of counting as a wrong answer.
+RUN_ABORTING = (RateLimitError, QuotaExceededError)

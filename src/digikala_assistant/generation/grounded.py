@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict
 from digikala_assistant.llm.factory import make_inner_client
 from digikala_assistant.llm.ledger import AccountingClient, Ledger
 from digikala_assistant.llm.retry import RetryingClient
-from digikala_assistant.llm.types import LLMClient, LLMError, Message
+from digikala_assistant.llm.types import RUN_ABORTING, LLMClient, LLMError, Message
 
 PROMPT_VERSION = "review_qa_v1"
 PROMPT_DIR = Path(__file__).resolve().parents[3] / "prompts"
@@ -153,6 +153,8 @@ def generate(
             temperature=0.0,
             max_tokens=MAX_TOKENS,
         )
+    except RUN_ABORTING:
+        raise
     except LLMError as error:
         problems = (f"llm call failed: {type(error).__name__}",)
         verdict = Verdict(False, False, 0, (), (), 0, problems)

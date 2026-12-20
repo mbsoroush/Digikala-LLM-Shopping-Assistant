@@ -29,7 +29,7 @@ from digikala_assistant.evaluation.schema import assign_split
 from digikala_assistant.llm.factory import make_inner_client
 from digikala_assistant.llm.ledger import AccountingClient, Ledger
 from digikala_assistant.llm.retry import RetryingClient
-from digikala_assistant.llm.types import LLMClient, LLMError, Message
+from digikala_assistant.llm.types import RUN_ABORTING, LLMClient, LLMError, Message
 
 app = typer.Typer(add_completion=False)
 
@@ -140,6 +140,8 @@ def make_predictor(
             messages = choose_messages(query, index.rank(query, n_candidates))
         try:
             response = client.complete(messages, temperature=0.0, max_tokens=MAX_TOKENS)
+        except RUN_ABORTING:
+            raise
         except LLMError:
             return None
         return parse_filters(response.text)

@@ -65,6 +65,7 @@ class GeminiClient:
         thinking_budget: int | None = None,
         thinking_level: str | None = None,
         output_margin: int = 1024,
+        min_interval: float = 0.0,
         api_key: str | None = None,
         transport: Any = None,
     ) -> None:
@@ -76,6 +77,8 @@ class GeminiClient:
         self.thinking_budget = thinking_budget
         self.thinking_level = thinking_level
         self.output_margin = output_margin
+        self.min_interval = min_interval
+        self._last = 0.0
         self._api_key = api_key
         self._transport = transport
         self._sdk_client: Any = None
@@ -160,6 +163,11 @@ class GeminiClient:
         ]
         config = self._config(system, temperature, max_tokens, json_mode)
         transport = self._transport_or_create()
+        if self.min_interval:
+            wait = self._last + self.min_interval - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            self._last = time.monotonic()
         start = time.perf_counter()
         try:
             response = transport.generate_content(

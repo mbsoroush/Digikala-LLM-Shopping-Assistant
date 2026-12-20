@@ -13,7 +13,7 @@ from digikala_assistant.graph.agent import INTENTS, Intent
 from digikala_assistant.llm.factory import make_inner_client
 from digikala_assistant.llm.ledger import AccountingClient, Ledger
 from digikala_assistant.llm.retry import RetryingClient
-from digikala_assistant.llm.types import LLMClient, LLMError, Message
+from digikala_assistant.llm.types import RUN_ABORTING, LLMClient, LLMError, Message
 
 MAX_TOKENS = 30
 ROUTER_SCHEMA = {
@@ -66,6 +66,8 @@ def classify_intent(client: LLMClient, query: str) -> Intent | None:
     try:
         response = client.complete(router_messages(query), temperature=0.0, max_tokens=MAX_TOKENS)
         intent = json.loads(response.text).get("intent")
+    except RUN_ABORTING:
+        raise
     except (LLMError, ValueError, AttributeError):
         return None
     return intent if intent in INTENTS else None

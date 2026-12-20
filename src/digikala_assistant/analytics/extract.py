@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict
 from digikala_assistant.llm.factory import make_inner_client
 from digikala_assistant.llm.ledger import AccountingClient, Ledger
 from digikala_assistant.llm.retry import RetryingClient
-from digikala_assistant.llm.types import LLMClient, LLMError, Message
+from digikala_assistant.llm.types import RUN_ABORTING, LLMClient, LLMError, Message
 
 MAX_TOKENS = 80
 SYSTEM = (
@@ -80,6 +80,8 @@ def make_extractor(
         try:
             response = client.complete(messages, temperature=0.0, max_tokens=MAX_TOKENS)
             return AnalyticsRequest.model_validate_json(response.text)
+        except RUN_ABORTING:
+            raise
         except (LLMError, ValueError):
             return None
 
