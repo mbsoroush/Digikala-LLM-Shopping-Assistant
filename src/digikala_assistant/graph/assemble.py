@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -49,12 +50,13 @@ class Assistant:
 
 def build_assistant(
     model: str = "gemma4:12b",
-    base_url: str = "http://localhost:11434",
+    base_url: str | None = None,
     embedder: str = "bge-m3",
     products: Path = PRODUCTS,
     reviews: Path = REVIEWS,
     index_sample: Path = INDEX_SAMPLE,
 ) -> Assistant:
+    base_url = base_url or os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
     con = duckdb.connect()
     stats = load_stats(con, products, reviews, index_sample)
     corpus_ids, corpus_docs = load_product_corpus(con, products, index_sample)
