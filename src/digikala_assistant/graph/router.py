@@ -10,8 +10,8 @@ import json
 from collections.abc import Callable
 
 from digikala_assistant.graph.agent import INTENTS, Intent
+from digikala_assistant.llm.factory import make_inner_client
 from digikala_assistant.llm.ledger import AccountingClient, Ledger
-from digikala_assistant.llm.ollama import OllamaClient
 from digikala_assistant.llm.retry import RetryingClient
 from digikala_assistant.llm.types import LLMClient, LLMError, Message
 
@@ -80,7 +80,7 @@ def make_classifier(client: LLMClient) -> Callable[[str], Intent]:
 
 def build_router_client(model: str, base_url: str, ledger: Ledger) -> LLMClient:
     think = False if model.startswith("gemma4") else None
-    inner = OllamaClient(
+    inner = make_inner_client(
         model,
         base_url=base_url,
         response_schema=ROUTER_SCHEMA,

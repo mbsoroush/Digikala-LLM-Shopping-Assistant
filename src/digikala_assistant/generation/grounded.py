@@ -14,8 +14,8 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
+from digikala_assistant.llm.factory import make_inner_client
 from digikala_assistant.llm.ledger import AccountingClient, Ledger
-from digikala_assistant.llm.ollama import OllamaClient
 from digikala_assistant.llm.retry import RetryingClient
 from digikala_assistant.llm.types import LLMClient, LLMError, Message
 
@@ -190,7 +190,7 @@ def render_answer(generation: Generation) -> str:
 
 
 def build_generation_client(model: str, base_url: str, ledger: Ledger, task: str) -> LLMClient:
-    inner = OllamaClient(
+    inner = make_inner_client(
         model,
         base_url=base_url,
         response_schema=RESPONSE_SCHEMA,

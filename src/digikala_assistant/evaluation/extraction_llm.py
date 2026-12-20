@@ -26,8 +26,8 @@ from digikala_assistant.evaluation.extraction import (
 )
 from digikala_assistant.evaluation.extraction_hard import FIELDS, load_hard_set, score_hard
 from digikala_assistant.evaluation.schema import assign_split
+from digikala_assistant.llm.factory import make_inner_client
 from digikala_assistant.llm.ledger import AccountingClient, Ledger
-from digikala_assistant.llm.ollama import OllamaClient
 from digikala_assistant.llm.retry import RetryingClient
 from digikala_assistant.llm.types import LLMClient, LLMError, Message
 
@@ -179,7 +179,7 @@ def select_hard(items: Sequence[dict[str, Any]], split: str) -> list[dict[str, A
 def build_client(model: str, base_url: str, ledger: Ledger, task: str) -> LLMClient:
     schema = ExtractedFilters.model_json_schema()
     think = False if model.startswith("gemma4") else None
-    inner = OllamaClient(model, base_url=base_url, response_schema=schema, think=think)
+    inner = make_inner_client(model, base_url=base_url, response_schema=schema, think=think)
     accounted = AccountingClient(inner, ledger, task=task)
     return RetryingClient(accounted, max_attempts=3, base_delay=1.0)
 

@@ -237,3 +237,4 @@ AGENTS.md
 scratch/
 mlflow.db
 .DS_Store
+.cache/
