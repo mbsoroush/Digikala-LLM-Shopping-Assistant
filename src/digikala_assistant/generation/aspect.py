@@ -22,13 +22,14 @@ SYSTEM = (
     "You read a Persian message in which a shopper asks which of two products is better. "
     "Reply with JSON only.\n"
     "Fields:\n"
-    "- aspect: the single quality the shopper asks about (for example quality, durability, "
-    "battery life, size, comfort), as a short Persian noun phrase. Use an empty string if the "
-    "message names no specific aspect, for example when it only asks which one is better or "
-    "which one to buy.\n"
-    "- question: one Persian question about that aspect of ONE product, with no comparison in "
-    "it, so that it can be put to each product's reviews separately. Use an empty string if "
-    "aspect is empty."
+    "- aspect: the quality the shopper asks about (for example quality, durability, battery "
+    "life, size, comfort), as a short Persian noun phrase. If the message names several "
+    "aspects, name all of them, joined with the word و. Use an empty string if the message "
+    "names no specific aspect: asking which one is better, which one to buy, or what the "
+    "difference is does not name an aspect.\n"
+    "- question: one Persian question about that aspect, or all of those aspects, of ONE "
+    "product, with no comparison in it, so that it can be put to each product's reviews "
+    "separately. Use an empty string if aspect is empty."
 )
 EXAMPLES = (
     ("کدومشون از نظر کیفیت بهتره؟", ("کیفیت", "کیفیت این محصول چطوره؟")),
@@ -37,6 +38,11 @@ EXAMPLES = (
         "کدومشون برای استفاده طولانی راحت‌تره؟",
         ("راحتی", "این محصول برای استفاده طولانی چقدر راحته؟"),
     ),
+    (
+        "کدومشون هم سبک‌تره هم دوام بیشتری داره؟",
+        ("وزن و دوام", "این محصول چقدر سبک است و چقدر دوام دارد؟"),
+    ),
+    ("چه فرقی با هم دارن؟", ("", "")),
     ("کدومشون بهتره؟", ("", "")),
     ("کدومو بخرم؟", ("", "")),
 )
