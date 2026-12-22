@@ -21,7 +21,8 @@ from digikala_assistant.evaluation.extraction_llm import (
     make_predictor,
 )
 from digikala_assistant.evaluation.search_baseline import load_product_corpus
-from digikala_assistant.generation.compare import compare_products
+from digikala_assistant.generation.aspect import build_aspect_client, make_aspect_rewriter
+from digikala_assistant.generation.compare import compare_by_aspect
 from digikala_assistant.generation.grounded import build_generation_client, load_prompt
 from digikala_assistant.generation.qa import answer_review_question
 from digikala_assistant.graph.agent import AgentState, AgentTools, build_graph
@@ -86,8 +87,10 @@ def build_assistant(
     def answer(question: str, product_id: int):
         return answer_review_question(qa_client, retriever, prompt, question, product_id)
 
+    rewrite = make_aspect_rewriter(build_aspect_client(model, base_url, ledger))
+
     def compare(question: str, product_ids: tuple[int, int]):
-        return compare_products(qa_client, retriever, prompt, question, product_ids)
+        return compare_by_aspect(rewrite, qa_client, retriever, prompt, question, product_ids)
 
     def review_texts(ids: Sequence[int]) -> dict[int, str]:
         if not ids:

@@ -47,7 +47,7 @@ class AgentState(TypedDict, total=False):
 class AgentTools:
     classify: Callable[[str], Intent]
     answer: Callable[[str, int], Generation]
-    compare: Callable[[str, tuple[int, int]], Comparison]
+    compare: Callable[[str, tuple[int, int]], Comparison | None]
     search: Callable[[str], SearchResult]
     titles: Mapping[int, str] = field(default_factory=dict)
     analytics: Callable[[str], AnalyticsAnswer] | None = None
@@ -95,9 +95,9 @@ def build_graph(tools: AgentTools):
     def compare(state: AgentState) -> AgentState:
         first, second = state["product_ids"]
         comparison = tools.compare(state["query"], (first, second))
+        if comparison is None:
+            return {"reply": ASPECT_HINT, "detail": None}
         reply = render_comparison(comparison, SIDE_LABELS)
-        if comparison.status == "both_abstained":
-            reply += "\n" + ASPECT_HINT
         return {"reply": reply, "detail": comparison}
 
     def search(state: AgentState) -> AgentState:

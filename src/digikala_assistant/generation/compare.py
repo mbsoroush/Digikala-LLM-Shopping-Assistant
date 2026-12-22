@@ -7,10 +7,11 @@ the comparison reports which product is missing it.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Literal
 
+from digikala_assistant.generation.aspect import AspectQuestion
 from digikala_assistant.generation.grounded import (
     Generation,
     generate,
@@ -44,6 +45,7 @@ class Side:
 class Comparison:
     question: str
     sides: tuple[Side, Side]
+    aspect: str | None = None
 
     @property
     def status(self) -> Status:
@@ -102,3 +104,31 @@ def render_comparison(comparison: Comparison, labels: Sequence[str]) -> str:
         text = "(no valid answer)" if side.state == "failed" else render_answer(side.generation)
         lines += [f"  {line}" for line in text.split("\n")]
     return "\n".join(lines)
+
+
+def compare_by_aspect(
+    rewrite: Callable[[str], AspectQuestion | None],
+    client: LLMClient,
+    retriever: HybridReviewRetriever,
+    system_prompt: str,
+    question: str,
+    product_ids: tuple[int, int],
+    k: int = 5,
+    depth: int = 30,
+) -> Comparison | None:
+    """Ask each product about the aspect the shopper named; None when no aspect was named.
+
+    A failed rewrite falls back to the original question.
+    """
+    asked = rewrite(question)
+    if asked is None:
+        comparison = compare_products(
+            client, retriever, system_prompt, question, product_ids, k, depth
+        )
+        return Comparison(question, comparison.sides)
+    if not asked.aspect or not asked.question:
+        return None
+    comparison = compare_products(
+        client, retriever, system_prompt, asked.question, product_ids, k, depth
+    )
+    return Comparison(question, comparison.sides, aspect=asked.aspect)

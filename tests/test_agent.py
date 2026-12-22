@@ -73,20 +73,6 @@ def test_unsupported_intent_calls_no_tool():
     assert calls == [] and state["reply"] == UNSUPPORTED
 
 
-def test_comparison_where_both_sides_abstain_asks_for_an_aspect():
-    answer, verdict = verify('{"abstain": true, "claims": []}', 0)
-    generation = Generation("", answer, verdict, (), 0.0, 0, 0)
-
-    def compare(question, ids):
-        sides = (Side(ids[0], generation, 0.0), Side(ids[1], generation, 0.0))
-        return Comparison(question, sides)
-
-    nothing = SearchResult("no_match", None, None, ())
-    tools = AgentTools(lambda query: "compare", lambda q, p: generation, compare, lambda q: nothing)
-    state = build_graph(tools).invoke({"query": "q", "product_ids": [1, 2]})
-    assert ASPECT_HINT in state["reply"]
-
-
 def test_analytics_intent_runs_the_analytics_tool_and_needs_no_product():
     calls = []
 
@@ -117,3 +103,15 @@ def test_analytics_intent_without_a_tool_is_unsupported():
     )
     state = build_graph(tools).invoke({"query": "q", "product_ids": []})
     assert state["reply"] == UNSUPPORTED
+
+
+def test_comparison_without_a_named_aspect_asks_for_one():
+    nothing = SearchResult("no_match", None, None, ())
+    tools = AgentTools(
+        lambda query: "compare",
+        lambda q, p: None,
+        lambda q, ids: None,
+        lambda q: nothing,
+    )
+    state = build_graph(tools).invoke({"query": "q", "product_ids": [1, 2]})
+    assert state["reply"] == ASPECT_HINT
