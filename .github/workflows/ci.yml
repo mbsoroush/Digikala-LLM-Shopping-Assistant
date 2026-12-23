@@ -16,4 +16,6 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check src tests
       - run: uv run ruff format --check src tests
+      - name: Evaluation gate (frozen splits, prompt hashes, retrieval floor)
+        run: uv run pytest tests/test_eval_gate.py -v
       - run: uv run pytest

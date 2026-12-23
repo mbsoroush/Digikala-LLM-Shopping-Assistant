@@ -1,0 +1,64 @@
+{
+  "bm25_ndcg5_fixture": 0.6429,
+  "golden": {
+    "analytics": {
+      "dev": 17,
+      "test": 17,
+      "test_ids_sha256": "84e87449bea17ab1851261cac76e7ffd78e791dab33859849a0557ba914d07f7",
+      "total": 34
+    },
+    "ci_fixture_sha256": "e155edc39a003b9709bca9acacc847cf9c5a498d1aa0658af748e8ae5a2c196e",
+    "hard_extraction": {
+      "dev": 24,
+      "test": 19,
+      "test_ids_sha256": "eb9345956456da92d46b7f42b9e84d34e3d3e1e8a0f9eb932aef66d346e6af9e",
+      "total": 43
+    },
+    "review_qa": {
+      "dev": 18,
+      "test": 18,
+      "test_ids_sha256": "8b8beeb2aa8a892fb7b69b495d6d66d097217d5c1946d4bf3d411413c9ee158f",
+      "total": 36
+    },
+    "routing": {
+      "dev": 112,
+      "test": 110,
+      "test_ids_sha256": "bf706417b574de611f62f841fb51ebb21f047eff09e2fd96cc525f7390ff90e1",
+      "total": 222
+    },
+    "search": {
+      "dev": 41,
+      "test": 31,
+      "test_ids_sha256": "1ab8772af066e000fea0725a5ac21aa4a38e5952232d1b74953c1b383e58d0f8",
+      "total": 72
+    }
+  },
+  "prompts": {
+    "analytics_extract": "f46d2302868ce0000a92b55377ce2ce40830b20b666558a520fa5994c849d6a1",
+    "aspect": "a27667701fa0a38152c3e86c1ceab3109c08d2ac7bab2ec38de841c237daa833",
+    "extraction": "9906c14353b0f5c4ccaa1c9c32bc553c017f1cdeace15134aaa85a51476e8e5a",
+    "file:review_qa_v1.txt": "85422ff99ecf52dca73fa308a20cf281afc88c74430ab4a9c4f25019136f7293",
+    "file:review_qa_v2.txt": "259b82a8ece549d46925c6f886956c10716b8ed3257941c1d2cf2e077378e5b2",
+    "grounded_schema": "91b41a81c8b04859f2c9b7014f231275a939ab80b3b276a65597b79ac7c58247",
+    "router": "7e1f9b1581dd043651f557a5c5da4b4191e2ab9e529695a6c51f093c9228649f"
+  },
+  "settings": {
+    "generation": {
+      "max_review_chars": 600,
+      "max_tokens": 400,
+      "prompt_version": "review_qa_v1"
+    },
+    "search": {
+      "cheap_max_percentile": 0.3,
+      "min_labeled_reviews": 20,
+      "rate_for": {
+        "high": 0.85,
+        "normal": 0.7
+      },
+      "rate_levels": [
+        0.7,
+        0.85
+      ]
+    }
+  }
+}
