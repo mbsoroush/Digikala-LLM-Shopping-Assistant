@@ -6,6 +6,7 @@ services:
     environment:
       # Ollama runs on the host: a Linux container cannot use the Mac GPU.
       OLLAMA_BASE_URL: http://host.docker.internal:11434
+      ASSISTANT_MODEL: ${ASSISTANT_MODEL:-gemma4:12b}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import os
 import time
 from dataclasses import asdict
 
@@ -25,7 +26,7 @@ st.set_page_config(page_title="Digikala shopping assistant", layout="wide")
 
 @st.cache_resource(show_spinner="Loading indexes and models, this takes a moment...")
 def load_assistant():
-    return build_assistant()
+    return build_assistant(model=os.environ.get("ASSISTANT_MODEL") or "gemma4:12b")
 
 
 def rtl(text: str) -> str:

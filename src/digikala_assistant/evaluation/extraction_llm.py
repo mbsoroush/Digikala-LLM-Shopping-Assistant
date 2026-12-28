@@ -3,6 +3,7 @@
 Two variants share one prompt style and a JSON-schema constrained reply:
 - free: the model writes the product-type phrase, which BM25 maps to a category.
 - choose: the model picks a category from the BM25 top candidates, or none.
+- choose_rule: choose, with satisfaction from the keyword rule (as the app runs).
 
 Prompts are tuned on the dev half of the hard set only; the test half stays frozen until
 the final comparison. Invalid replies and failed calls count as wrong on every field.
@@ -33,7 +34,7 @@ from digikala_assistant.llm.types import RUN_ABORTING, LLMClient, LLMError, Mess
 
 app = typer.Typer(add_completion=False)
 
-MODES = ("free", "choose")
+MODES = ("free", "choose", "choose_rule")
 MAX_TOKENS = 120
 
 _FIELDS_TEXT = (
@@ -144,7 +145,11 @@ def make_predictor(
             raise
         except LLMError:
             return None
-        return parse_filters(response.text)
+        found = parse_filters(response.text)
+        if mode == "choose_rule" and found is not None:
+            rule = {"satisfaction": rule_extract(query).satisfaction}
+            return found.model_copy(update=rule)
+        return found
 
     return predict
 
@@ -221,7 +226,7 @@ def main(
     reviews: Path = Path("data/processed/reviews.parquet"),
     index_sample: Path = Path("data/splits/index_sample.parquet"),
     model: str = "gemma3:4b",
-    modes: str = "free,choose",
+    modes: str = "free,choose,choose_rule",
     split: str = "dev",
     limit: int = 0,
     base_url: str = "http://localhost:11434",

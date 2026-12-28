@@ -1,6 +1,7 @@
 {
   "failures": {
     "choose": 0,
+    "choose_rule": 0,
     "free": 0
   },
   "ledger": {
@@ -8,8 +9,17 @@
       "cost_usd": 0.0,
       "errors": 0,
       "input_tokens": 10617,
-      "latency_p50_s": 0.9422,
-      "latency_p95_s": 1.0561,
+      "latency_p50_s": 1.1726,
+      "latency_p95_s": 1.2866,
+      "output_tokens": 546,
+      "requests": 24
+    },
+    "extract_choose_rule": {
+      "cost_usd": 0.0,
+      "errors": 0,
+      "input_tokens": 10617,
+      "latency_p50_s": 1.1283,
+      "latency_p95_s": 1.3108,
       "output_tokens": 546,
       "requests": 24
     },
@@ -17,8 +27,8 @@
       "cost_usd": 0.0,
       "errors": 0,
       "input_tokens": 8706,
-      "latency_p50_s": 0.811,
-      "latency_p95_s": 0.9067,
+      "latency_p50_s": 0.9528,
+      "latency_p95_s": 1.0985,
       "output_tokens": 545,
       "requests": 24
     }
@@ -83,6 +93,64 @@
         "cheap": 1.0,
         "n": 8.0,
         "satisfaction": 0.125
+      }
+    },
+    "choose_rule": {
+      "indirect_price": {
+        "all": 1.0,
+        "category": 1.0,
+        "cheap": 1.0,
+        "n": 5.0,
+        "satisfaction": 1.0
+      },
+      "intensifier_trap": {
+        "all": 0.0,
+        "category": 1.0,
+        "cheap": 1.0,
+        "n": 1.0,
+        "satisfaction": 0.0
+      },
+      "negated_price": {
+        "all": 1.0,
+        "category": 1.0,
+        "cheap": 1.0,
+        "n": 3.0,
+        "satisfaction": 1.0
+      },
+      "noisy_context": {
+        "all": 1.0,
+        "category": 1.0,
+        "cheap": 1.0,
+        "n": 2.0,
+        "satisfaction": 1.0
+      },
+      "out_of_scope": {
+        "all": 0.75,
+        "category": 0.75,
+        "cheap": 1.0,
+        "n": 4.0,
+        "satisfaction": 1.0
+      },
+      "overall": {
+        "all": 0.8333333333333334,
+        "category": 0.875,
+        "cheap": 1.0,
+        "n": 24.0,
+        "satisfaction": 0.9166666666666666
+      },
+      "question_form": {
+        "all": 0.5,
+        "category": 0.5,
+        "cheap": 1.0,
+        "n": 2.0,
+        "satisfaction": 0.5
+      },
+      "synonym": {
+        "all": 0.875,
+        "category": 0.875,
+        "cheap": 1.0,
+        "n": 8.0,
+        "satisfaction": 1.0
       }
     },
     "free": {
