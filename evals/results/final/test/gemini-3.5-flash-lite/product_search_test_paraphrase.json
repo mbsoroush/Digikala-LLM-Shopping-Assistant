@@ -1,0 +1,53 @@
+{
+  "filters_correct": {
+    "category": 31,
+    "cheap": 31,
+    "satisfaction": 31
+  },
+  "params": {
+    "model": "gemini-3.5-flash-lite",
+    "n": 31,
+    "queries": "paraphrase",
+    "split": "test"
+  },
+  "pipeline_minus_bm25": [
+    0.766405703508,
+    0.6952254503835538,
+    0.829793204073379
+  ],
+  "status": {
+    "ok": 31
+  },
+  "summary": {
+    "bm25_rprec": [
+      0.23359429649200003,
+      0.17107402370132876,
+      0.3051988513965661
+    ],
+    "oracle_rprec": [
+      0.9676780161894674,
+      0.9375954150882228,
+      0.9909199522102747
+    ],
+    "pipeline_exact": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "pipeline_precision": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "pipeline_recall": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "pipeline_rprec": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}

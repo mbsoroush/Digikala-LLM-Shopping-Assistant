@@ -1,0 +1,137 @@
+{
+  "failures": {
+    "choose_rule": 0
+  },
+  "ledger": {
+    "extract_choose_rule": {
+      "cost_usd": 0.0,
+      "errors": 3,
+      "input_tokens": 7643,
+      "latency_p50_s": 1.0659,
+      "latency_p95_s": 1.9435,
+      "output_tokens": 475,
+      "requests": 22
+    }
+  },
+  "model": "gemini-3.5-flash-lite",
+  "n_items": 19,
+  "results": {
+    "choose_rule": {
+      "indirect_price": {
+        "all": 1.0,
+        "category": 1.0,
+        "cheap": 1.0,
+        "n": 1.0,
+        "satisfaction": 1.0
+      },
+      "intensifier_trap": {
+        "all": 0.0,
+        "category": 1.0,
+        "cheap": 1.0,
+        "n": 2.0,
+        "satisfaction": 0.0
+      },
+      "negated_price": {
+        "all": 0.0,
+        "category": 0.3333333333333333,
+        "cheap": 1.0,
+        "n": 3.0,
+        "satisfaction": 0.6666666666666666
+      },
+      "noisy_context": {
+        "all": 1.0,
+        "category": 1.0,
+        "cheap": 1.0,
+        "n": 1.0,
+        "satisfaction": 1.0
+      },
+      "overall": {
+        "all": 0.3684210526315789,
+        "category": 0.7368421052631579,
+        "cheap": 1.0,
+        "n": 19.0,
+        "satisfaction": 0.5789473684210527
+      },
+      "question_form": {
+        "all": 0.5,
+        "category": 0.5,
+        "cheap": 1.0,
+        "n": 2.0,
+        "satisfaction": 1.0
+      },
+      "strong_no_marker": {
+        "all": 0.0,
+        "category": 0.8,
+        "cheap": 1.0,
+        "n": 5.0,
+        "satisfaction": 0.0
+      },
+      "synonym": {
+        "all": 0.8,
+        "category": 0.8,
+        "cheap": 1.0,
+        "n": 5.0,
+        "satisfaction": 1.0
+      }
+    },
+    "rule": {
+      "indirect_price": {
+        "all": 0.0,
+        "category": 1.0,
+        "cheap": 0.0,
+        "n": 1.0,
+        "satisfaction": 1.0
+      },
+      "intensifier_trap": {
+        "all": 0.0,
+        "category": 1.0,
+        "cheap": 1.0,
+        "n": 2.0,
+        "satisfaction": 0.0
+      },
+      "negated_price": {
+        "all": 0.0,
+        "category": 0.0,
+        "cheap": 0.3333333333333333,
+        "n": 3.0,
+        "satisfaction": 0.6666666666666666
+      },
+      "noisy_context": {
+        "all": 1.0,
+        "category": 1.0,
+        "cheap": 1.0,
+        "n": 1.0,
+        "satisfaction": 1.0
+      },
+      "overall": {
+        "all": 0.2631578947368421,
+        "category": 0.631578947368421,
+        "cheap": 0.7894736842105263,
+        "n": 19.0,
+        "satisfaction": 0.5789473684210527
+      },
+      "question_form": {
+        "all": 0.0,
+        "category": 0.5,
+        "cheap": 0.5,
+        "n": 2.0,
+        "satisfaction": 1.0
+      },
+      "strong_no_marker": {
+        "all": 0.0,
+        "category": 0.6,
+        "cheap": 1.0,
+        "n": 5.0,
+        "satisfaction": 0.0
+      },
+      "synonym": {
+        "all": 0.8,
+        "category": 0.8,
+        "cheap": 1.0,
+        "n": 5.0,
+        "satisfaction": 1.0
+      }
+    }
+  },
+  "split": "test"
+}

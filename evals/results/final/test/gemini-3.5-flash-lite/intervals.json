@@ -1,0 +1,114 @@
+{
+  "qa_answered": {
+    "successes": 12,
+    "n": 12,
+    "wilson95": [
+      0.7574992425007574,
+      1.0
+    ]
+  },
+  "qa_abstained_unanswerable": {
+    "successes": 5,
+    "n": 6,
+    "wilson95": [
+      0.43649056343635395,
+      0.9699474141282697
+    ]
+  },
+  "qa_citations_relevant": {
+    "successes": 40,
+    "n": 43,
+    "wilson95": [
+      0.8139073144696507,
+      0.9759888462080375
+    ]
+  },
+  "extraction_rule_all": {
+    "successes": 5,
+    "n": 19,
+    "wilson95": [
+      0.11806238339540162,
+      0.48791968441070643
+    ]
+  },
+  "extraction_rule_category": {
+    "successes": 12,
+    "n": 19,
+    "wilson95": [
+      0.4103915749815672,
+      0.8085072762372616
+    ]
+  },
+  "extraction_rule_cheap": {
+    "successes": 15,
+    "n": 19,
+    "wilson95": [
+      0.5666528575973392,
+      0.9149246150840843
+    ]
+  },
+  "extraction_rule_satisfaction": {
+    "successes": 11,
+    "n": 19,
+    "wilson95": [
+      0.36275551465160105,
+      0.7685837960796962
+    ]
+  },
+  "extraction_choose_rule_all": {
+    "successes": 7,
+    "n": 19,
+    "wilson95": [
+      0.19149272376273843,
+      0.5896084250184328
+    ]
+  },
+  "extraction_choose_rule_category": {
+    "successes": 14,
+    "n": 19,
+    "wilson95": [
+      0.5120803155892935,
+      0.8819376166045982
+    ]
+  },
+  "extraction_choose_rule_cheap": {
+    "successes": 19,
+    "n": 19,
+    "wilson95": [
+      0.8318156346315496,
+      1.0
+    ]
+  },
+  "extraction_choose_rule_satisfaction": {
+    "successes": 11,
+    "n": 19,
+    "wilson95": [
+      0.36275551465160105,
+      0.7685837960796962
+    ]
+  },
+  "search_filter_category": {
+    "successes": 31,
+    "n": 31,
+    "wilson95": [
+      0.889740999265246,
+      0.9999999999999999
+    ]
+  },
+  "search_filter_cheap": {
+    "successes": 31,
+    "n": 31,
+    "wilson95": [
+      0.889740999265246,
+      0.9999999999999999
+    ]
+  },
+  "search_filter_satisfaction": {
+    "successes": 31,
+    "n": 31,
+    "wilson95": [
+      0.889740999265246,
+      0.9999999999999999
+    ]
+  }
+}
