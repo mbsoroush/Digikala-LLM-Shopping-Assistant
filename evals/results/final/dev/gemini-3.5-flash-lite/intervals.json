@@ -1,0 +1,114 @@
+{
+  "qa_answered": {
+    "successes": 12,
+    "n": 12,
+    "wilson95": [
+      0.7574992425007574,
+      1.0
+    ]
+  },
+  "qa_abstained_unanswerable": {
+    "successes": 5,
+    "n": 6,
+    "wilson95": [
+      0.43649056343635395,
+      0.9699474141282697
+    ]
+  },
+  "qa_citations_relevant": {
+    "successes": 41,
+    "n": 41,
+    "wilson95": [
+      0.9143295511310926,
+      1.0
+    ]
+  },
+  "extraction_rule_all": {
+    "successes": 9,
+    "n": 24,
+    "wilson95": [
+      0.21159133433631458,
+      0.5729038096209293
+    ]
+  },
+  "extraction_rule_category": {
+    "successes": 16,
+    "n": 24,
+    "wilson95": [
+      0.4670595949408046,
+      0.8202802131162036
+    ]
+  },
+  "extraction_rule_cheap": {
+    "successes": 18,
+    "n": 24,
+    "wilson95": [
+      0.5510017468789357,
+      0.8800079652065766
+    ]
+  },
+  "extraction_rule_satisfaction": {
+    "successes": 22,
+    "n": 24,
+    "wilson95": [
+      0.741507847985494,
+      0.9768416721570266
+    ]
+  },
+  "extraction_choose_rule_all": {
+    "successes": 22,
+    "n": 24,
+    "wilson95": [
+      0.741507847985494,
+      0.9768416721570266
+    ]
+  },
+  "extraction_choose_rule_category": {
+    "successes": 24,
+    "n": 24,
+    "wilson95": [
+      0.8620194241710247,
+      1.0
+    ]
+  },
+  "extraction_choose_rule_cheap": {
+    "successes": 24,
+    "n": 24,
+    "wilson95": [
+      0.8620194241710247,
+      1.0
+    ]
+  },
+  "extraction_choose_rule_satisfaction": {
+    "successes": 22,
+    "n": 24,
+    "wilson95": [
+      0.741507847985494,
+      0.9768416721570266
+    ]
+  },
+  "search_filter_category": {
+    "successes": 41,
+    "n": 41,
+    "wilson95": [
+      0.9143295511310926,
+      1.0
+    ]
+  },
+  "search_filter_cheap": {
+    "successes": 41,
+    "n": 41,
+    "wilson95": [
+      0.9143295511310926,
+      1.0
+    ]
+  },
+  "search_filter_satisfaction": {
+    "successes": 41,
+    "n": 41,
+    "wilson95": [
+      0.9143295511310926,
+      1.0
+    ]
+  }
+}

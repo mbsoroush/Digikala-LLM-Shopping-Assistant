@@ -1,0 +1,34 @@
+{
+  "embedder": "bge-m3",
+  "k": 5,
+  "model": "gemini-3.5-flash-lite",
+  "modes": {
+    "hybrid": {
+      "scores": {
+        "abstained_answerable": 0,
+        "abstained_unanswerable": 5,
+        "answerable": 12,
+        "answered": 12,
+        "citation_precision": 1.0,
+        "cited": 41,
+        "cited_direct": 36,
+        "cited_relevant": 41,
+        "format_ok": 18,
+        "invalid_ids": 0,
+        "n": 18,
+        "parsed": 18,
+        "unanswerable": 6
+      },
+      "timing": {
+        "errors": 0,
+        "latency_p50_s": 0.8797,
+        "latency_p95_s": 2.1127,
+        "mean_input_tokens": 724.2222222222222,
+        "mean_output_tokens": 88.16666666666667,
+        "requests": 18
+      }
+    }
+  },
+  "prompt": "review_qa_v1",
+  "split": "dev"
+}
