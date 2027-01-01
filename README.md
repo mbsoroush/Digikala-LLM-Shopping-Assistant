@@ -6,7 +6,7 @@ A Persian-language shopping assistant built on public Digikala product and revie
 
 > Unofficial project. Not affiliated with or endorsed by Digikala.
 
-**Status:** the assistant, the demo, and the evaluation gate are built. All results below are on development splits. The final run on the frozen test splits follows the [evaluation protocol](#evaluation-protocol) and has not been run yet.
+**Status:** the assistant, the demo, and the evaluation gate are built. The frozen test splits were run once under the [evaluation protocol](#evaluation-protocol); see [test results](#test-results).
 
 ## Contents
 
@@ -215,7 +215,7 @@ The metric is macro-F1. Per class on unique test texts: `recommended` 0.94, `not
 
 ## Evaluation protocol
 
-This section is committed before any model is scored on a golden-set test split. The classifier baseline below has its own test split and already reports it.
+This protocol was committed before any model is scored on a golden-set test split. The classifier baseline below has its own test split and already reports it.
 
 **Models**
 
@@ -258,7 +258,43 @@ This section is committed before any model is scored on a golden-set test split.
 
 ### Test results
 
-Not run yet.
+Each flow ran once per model. Raw outputs and the configuration of every run are in [`evals/results/final/test/`](evals/results/final/test/). Brackets are 95% intervals: bootstrap for retrieval and routing baselines, Wilson for counts. Citations from one answer are not independent, so their interval is approximate.
+
+#### Review retrieval (12 answerable questions)
+
+| Retriever | nDCG@5 | Recall@10 | MRR |
+| --- | --- | --- | --- |
+| BGE-M3 | 0.731 [0.584, 0.858] | 0.681 [0.559, 0.802] | 0.799 [0.618, 0.958] |
+| BM25 | 0.635 [0.421, 0.820] | 0.634 [0.468, 0.790] | 0.847 [0.625, 1.000] |
+| Hybrid BM25 + BGE-M3 | 0.771 [0.595, 0.904] | 0.715 [0.611, 0.824] | 0.931 [0.792, 1.000] |
+
+Hybrid minus BM25 in nDCG@5: 0.136 [-0.013, 0.331]. Unlike on development data, the interval includes zero.
+
+#### Models
+
+| Measure | `gemma4:12b` | `gemma3:4b` | `gemini-3.5-flash-lite` |
+| --- | --- | --- | --- |
+| QA: answerable answered | 10/12 [0.552, 0.953] | 10/12 [0.552, 0.953] | 12/12 [0.757, 1.000] |
+| QA: abstained when unanswerable | 6/6 [0.610, 1.000] | 6/6 [0.610, 1.000] | 5/6 [0.436, 0.970] |
+| QA: citations relevant | 41/41 [0.914, 1.000] | 29/34 [0.699, 0.936] | 40/43 [0.814, 0.976] |
+| Extraction: all fields | 8/19 [0.231, 0.637] | 9/19 [0.273, 0.683] | 7/19 [0.191, 0.590] |
+| Search: exact result set | 30/31 [0.838, 0.994] | 28/31 [0.751, 0.967] | 31/31 [0.890, 1.000] |
+| Analytics: end to end | 15/17 [0.657, 0.967] | 15/17 [0.657, 0.967] | 15/17 [0.657, 0.967] |
+| Routing accuracy | 107/110 [0.923, 0.991] | 95/110 [0.787, 0.916] | 108/110 [0.936, 0.995] |
+
+Baselines on the same items:
+
+- Keyword rule, extraction (all fields): 5/19 [0.118, 0.488]
+- Keyword rule, analytics: 5/17 [0.133, 0.531]
+- Keyword rule, routing: 0.800 [0.727, 0.873]
+- Majority class, routing: 0.327 [0.245, 0.409]
+
+#### Reading the results
+
+- Extraction is far weaker than on development data for every model. Satisfaction comes from the keyword rule, which missed every strong request without a marker word and every intensifier trap.
+- The clearest difference between models is routing, where `gemma3:4b` is behind.
+- The sets are small, and differences of one or two items do not rank the models.
+- The hosted run logged some request errors. They were retried and no reply was lost.
 
 ## Limitations
 
@@ -273,6 +309,7 @@ Not run yet.
 - Development scores are optimistic where choices were made after reading development errors.
 - The container and the Mac use different PyTorch builds. The reported assistant numbers come from the native Mac environment.
 - The demo needs a local Ollama server.
+- The satisfaction rule misses strong wording without a marker word, and intensifiers.
 - The price unit in the data (rial or toman) is unverified.
 
 ## Decision records
